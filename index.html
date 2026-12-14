@@ -643,7 +643,21 @@ $('#instClose').onclick = () => { $('#install').hidden = true; store('installHin
 setSync('off'); pull(true);
 setInterval(() => { if (!document.hidden) pull(); }, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+/* automatická aktualizácia: appka na ploche iPhonu sa pri návrate neobnovuje sama,
+   preto pri každom otvorení porovná verziu stránky na serveri a pri zmene sa načíta nanovo */
+let swReg = null, myTag = null, lastCheck = 0;
+const pageTag = () => fetch('/index.html', {method:'HEAD', cache:'no-store'})
+  .then(r => r.headers.get('etag') || r.headers.get('last-modified')).catch(() => null);
+pageTag().then(t => { myTag = t; });
+function checkUpdate(){
+  if (Date.now() - lastCheck < 15000) return; lastCheck = Date.now();
+  if (swReg) swReg.update().catch(() => {});
+  pageTag().then(t => { if (t && myTag && t !== myTag) location.reload(); });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
+window.addEventListener('pageshow', e => { if (e.persisted) checkUpdate(); });
+setInterval(() => { if (!document.hidden) checkUpdate(); }, 300000);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').then(r => { swReg = r; }).catch(() => {});
 </script>
 </body>
 </html>
