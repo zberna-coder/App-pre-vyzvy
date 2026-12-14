@@ -4,8 +4,8 @@ const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const HASH = 'dotacny-register:state';
 
-const STATUSES = ['Nezačaté', 'Rozpracované', 'Podané', 'Nepodáme'];
-const KEY_RE = /^(st|task):[a-z0-9]{1,20}:[\p{L}0-9 ]{1,30}$/u;
+const STATUSES = ['Nezačaté', 'Rozpracované', 'Podané', 'Schválené', 'Zamietnuté', 'Nepodáme'];
+const KEY_RE = /^(st|task|amt|dt):[a-z0-9]{1,20}:[\p{L}0-9 ]{1,30}$/u;
 
 async function redis(cmd) {
   const r = await fetch(URL_, {
@@ -20,6 +20,8 @@ async function redis(cmd) {
 function valid(k, v) {
   if (typeof k !== 'string' || typeof v !== 'string' || !KEY_RE.test(k)) return false;
   if (k.startsWith('st:')) return STATUSES.includes(v);
+  if (k.startsWith('amt:')) return /^[1-9][0-9]{0,8}$/.test(v);
+  if (k.startsWith('dt:')) return /^20[0-9]{2}-[01][0-9]-[0-3][0-9]$/.test(v);
   return v === '0' || v === '1';
 }
 

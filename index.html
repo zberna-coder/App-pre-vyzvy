@@ -90,7 +90,7 @@ main{max-width:820px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bo
 .ch .r2{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
 .stbar{display:flex;gap:4px;margin-top:10px}
 .stbar i{flex:1;height:4px;border-radius:2px;background:var(--soft)}
-.stbar i.done{background:var(--teal)}.stbar i.wip{background:var(--amber)}.stbar i.no{background:var(--muted)}
+.stbar i.done{background:#3f6fa3}.stbar i.ok{background:var(--teal)}.stbar i.rej{background:var(--red)}.stbar i.wip{background:var(--amber)}.stbar i.no{background:var(--muted)}
 .cb{display:none;border-top:1px solid var(--line);padding:4px 14px 14px}
 .call.open .cb{display:block}
 .k{margin-top:14px}
@@ -99,7 +99,7 @@ code{font:12.5px ui-monospace,Menlo,monospace;background:var(--soft);padding:3px
 .proj{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px}
 .proj .t{display:flex;justify-content:space-between;gap:8px;font-weight:650}
 .proj p.n{font-size:12.5px;color:var(--muted)}
-.st{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;background:var(--soft);border-radius:10px;padding:3px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:10px;background:var(--soft);border-radius:10px;padding:3px}
 .st button{border:0;background:none;border-radius:8px;padding:7px 2px;font-size:12px;color:var(--muted);cursor:pointer}
 .st button.on{background:var(--card);color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr}
@@ -135,7 +135,30 @@ dt{color:var(--muted);padding-right:14px}dd{margin:0;font-weight:500}
 .risk a{color:var(--teal)}
 .foot{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.5}
 /* nav */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+/* pipeline */
+.pipe{padding:14px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-top:12px;cursor:pointer}
+.prow .nm{font-size:13.5px;display:flex;align-items:center;gap:7px}
+.prow .nm i{width:9px;height:9px;border-radius:3px;background:var(--c)}
+.prow .v{font-weight:700;font-size:14px;text-align:right}
+.prow .v small{font-weight:500;color:var(--muted);font-size:11.5px}
+.prow .tr{grid-column:1/3;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.prow .tr b{display:block;height:100%;background:var(--c);border-radius:4px}
+.pgroup{margin-bottom:14px}
+.pgh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 2px 8px}
+.pgh h2{font-size:16px;display:flex;gap:8px;align-items:center}
+.pgh h2 i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.pgh span{font-weight:700;font-size:14px}
+.pitem{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.pitem:last-child{border-bottom:0}
+.pitem b{font-size:14.5px}.pitem .a{font-weight:700;text-align:right;white-space:nowrap}
+.pitem small{grid-column:1/3;font-size:12.5px;color:var(--muted)}
+.empty{padding:14px;font-size:13.5px;color:var(--muted)}
+.amtin{display:flex;gap:6px;margin-top:8px;align-items:center;font-size:13px}
+.amtin input{flex:1;min-width:0;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink)}
+.amtin button{border:0;background:var(--teal);color:#fff;border-radius:9px;padding:9px 12px;font-weight:650}
+.substate{font-size:12.5px;margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--soft)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(env(safe-area-inset-bottom) + 6px)}
 nav button{border:0;background:none;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);cursor:pointer;position:relative}
 nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:var(--teal);font-weight:650}
@@ -162,6 +185,7 @@ nav .dot{position:absolute;top:2px;left:calc(50% + 8px);background:var(--red);co
     <p class="count" id="count"></p>
     <div id="callList"></div>
   </section>
+  <section class="view" id="v-projekty"></section>
   <section class="view" id="v-ulohy"></section>
   <section class="view" id="v-rizika"></section>
 </main>
@@ -169,6 +193,7 @@ nav .dot{position:absolute;top:2px;left:calc(50% + 8px);background:var(--red);co
 <nav>
   <button data-v="prehlad"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Prehľad</button>
   <button data-v="vyzvy"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Výzvy</button>
+  <button data-v="projekty"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M3 12.5h18"/></svg>Projekty</button>
   <button data-v="ulohy"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg>Úlohy<span class="dot" id="taskDot" hidden></span></button>
   <button data-v="rizika"><svg viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.1"/></svg>Riziká</button>
 </nav>
@@ -236,7 +261,16 @@ const calls = [
 const APPS = ['BAMIPA','RUBBER','Alfa Pureo','OZ RKB'];
 const MON = ['jan','feb','mar','apr','máj','jún','júl','aug','sep','okt','nov','dec'];
 const WD = ['ne','po','ut','st','št','pi','so'];
-const STATUSES = ['Nezačaté','Rozpracované','Podané','Nepodáme'];
+const STATUSES = ['Nezačaté','Rozpracované','Podané','Schválené','Zamietnuté','Nepodáme'];
+const CLOSED = ['Podané','Schválené','Zamietnuté','Nepodáme'];
+const STAGES = [
+  ['ok','Schválené','#1b8a79'],
+  ['sub','Podané · čaká na výsledok','#3f6fa3'],
+  ['prep','V príprave','#c99a45'],
+  ['no','Zamietnuté / nepodáme','#9aa5b1']
+];
+/* Dotácie získané mimo tohto registra (staršie výzvy). Doplniť podľa podkladov. */
+const pastGrants = [];
 const DM_LIMIT = 300000;
 const C_DM = '#1b8a79', C_MIMO = '#3f6fa3', C_PLAN = '#c99a45';
 
@@ -256,7 +290,7 @@ const inDays = n => n === 0 ? 'dnes' : n === 1 ? 'zajtra' : 'o ' + n + ' ' + plu
 const urg = n => n <= 7 ? 'red' : n <= 21 ? 'amb' : '';
 /* zdieľaný stav: server (/api/state) pre všetkých, inak len toto zariadenie */
 let shared = {}, sharedOn = false;
-function localKeys(){ try { return Object.keys(localStorage).filter(k => /^(st|task):/.test(k)); } catch(e){ return []; } }
+function localKeys(){ try { return Object.keys(localStorage).filter(k => /^(st|task|amt|dt):/.test(k)); } catch(e){ return []; } }
 function getS(k){ if (sharedOn) return k in shared ? shared[k] : null; return store(k); }
 function setS(k, v){
   if (!sharedOn){ store(k, v); return; }
@@ -285,8 +319,18 @@ async function pull(first){
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
 
 const projTotal = c => sum(c.projects.map(p => p.amt));
-const nextRound = c => c.submitted ? undefined : c.rounds.find(r => days(r[0]) >= 0);
-const lastPast = c => c.submitted ? undefined : c.rounds.filter(r => days(r[0]) < 0).pop();
+const callDone = c => c.projects.every(p => CLOSED.includes(statusOf(c, p.app)));
+const nextRound = c => callDone(c) ? undefined : c.rounds.find(r => days(r[0]) >= 0);
+const lastPast = c => callDone(c) ? undefined : c.rounds.filter(r => days(r[0]) < 0).pop();
+const stageOf = s => s==='Schválené' ? 'ok' : s==='Podané' ? 'sub' : (s==='Zamietnuté'||s==='Nepodáme') ? 'no' : 'prep';
+const subDate = (c, app) => getS('dt:' + c.id + ':' + app) || c.submitted || null;
+const okAmt = (c, p) => { const v = +getS('amt:' + c.id + ':' + p.app); return v > 0 ? v : p.amt; };
+function allProjects(){
+  const fromCalls = calls.flatMap(c => c.projects.map(p => { const s = statusOf(c, p.app), st = stageOf(s);
+    return {c, p, app:p.app, title:c.title, desc:p.desc, s, st, amt: st==='ok' ? okAmt(c,p) : p.amt, req:p.amt, date: subDate(c,p.app), min: c.min}; }));
+  const fromHist = pastGrants.map(h => ({c:null, app:h.app, title:h.title, desc:h.desc||'', s:h.status, st:stageOf(h.status), amt:h.amt, req:h.req||h.amt, date:h.date||null}));
+  return fromCalls.concat(fromHist);
+}
 const statusOf = (c, app) => getS('st:' + c.id + ':' + app) || (c.submitted ? 'Podané' : STATUSES[0]);
 const taskKey = (c, i) => 'task:' + c.id + ':' + i;
 const taskDone = (c, i) => { const v = getS(taskKey(c, i)); return v === null ? !!c.submitted : v === '1'; };
@@ -314,11 +358,22 @@ function renderPrehlad(){
   const main = sum(conf.map(projTotal)), pipe = sum(plan.map(projTotal));
   const dm = sum(calls.filter(c => c.scheme === 'dm').map(projTotal));
   const mimo = sum(conf.filter(c => c.scheme === 'mimo').map(projTotal));
-  const submitted = sum(calls.map(c => c.projects.filter(p => statusOf(c,p.app) === 'Podané').length));
+  const AP = allProjects();
+  const byStage = k => AP.filter(x => x.st === k);
+  const stSum = k => sum(byStage(k).map(x => x.amt));
+  const totalAll = sum(AP.filter(x => x.st !== 'no').map(x => x.amt)) || 1;
+  const submitted = AP.filter(x => x.st === 'sub' || x.st === 'ok' || x.s === 'Zamietnuté').length;
+  const pipeCard = `<h2 class="sec">Stav portfólia</h2><div class="card pipe">
+    <div class="lbl">Od prípravy po schválenie</div>
+    ${STAGES.map(([k,l,col]) => { const v = stSum(k), n = byStage(k).length; return `
+      <div class="prow" style="--c:${col}" onclick="show('projekty')">
+        <div class="nm"><i></i>${l}</div><div class="v num">${meur(v)} <small>· ${n} ${plural(n,'projekt','projekty','projektov')}</small></div>
+        <div class="tr"><b style="width:${k==='no'?0:Math.max(v/totalAll*100, v?2:0)}%"></b></div></div>`; }).join('')}
+  </div>`;
   const nProj = sum(calls.map(c => c.projects.length));
 
   // timeline of all upcoming rounds
-  const rows = calls.filter(c => !c.submitted).flatMap(c => c.rounds.filter(r => days(r[0]) >= 0).map(r => ({c, r})))
+  const rows = calls.filter(c => !callDone(c)).flatMap(c => c.rounds.filter(r => days(r[0]) >= 0).map(r => ({c, r})))
     .sort((a,b) => days(a.r[0]) - days(b.r[0]));
 
   const appRows = APPS.map(a => {
@@ -335,10 +390,11 @@ function renderPrehlad(){
   $('#v-prehlad').innerHTML = `${hero}
     <div class="kpis">
       <div class="card kpi"><div class="lbl">Cieľ · vyhlásené</div><b class="num">${meur(main)}</b><small>+ ${meur(pipe)} plán STEP</small></div>
+      <div class="card kpi"><div class="lbl">Schválené</div><b class="num" style="color:var(--teal)">${meur(stSum('ok'))}</b><small>${byStage('ok').length} ${plural(byStage('ok').length,'projekt','projekty','projektov')} · čaká ${meur(stSum('sub'))}</small></div>
       <div class="card kpi"><div class="lbl">Podané projekty</div><b class="num">${submitted} / ${nProj}</b><small>${calls.length} výziev · ${conf.length} vyhlásených</small></div>
       <div class="card kpi"><div class="lbl">De minimis</div><b class="num">${meur(dm)}</b><small>limit treba overiť ⚠︎</small></div>
-      <div class="card kpi"><div class="lbl">Mimo de minimis</div><b class="num">${meur(mimo)}</b><small>bez plánu STEP</small></div>
     </div>
+    ${pipeCard}
     <h2 class="sec">Nasledujúce termíny</h2>
     <div class="card tl">${rows.map(({c,r}) => { const n = days(r[0]); return `
       <div class="tlrow" onclick="openCall('${c.id}')">
@@ -372,13 +428,14 @@ function renderVyzvy(){
     const r = nextRound(c), lp = lastPast(c), n = r ? days(r[0]) : null;
     const ps = c.projects.filter(p => !fApp || p.app===fApp);
     const amt = sum(ps.map(p => p.amt));
-    const stCls = s => s==='Podané'?'done':s==='Rozpracované'?'wip':s==='Nepodáme'?'no':'';
+    const stCls = s => s==='Podané'?'done':s==='Schválené'?'ok':s==='Zamietnuté'?'rej':s==='Rozpracované'?'wip':s==='Nepodáme'?'no':'';
+    const sts = c.projects.map(p => statusOf(c,p.app));
     return `<div class="card call ${openSet.has(c.id)?'open':''}" id="call-${c.id}">
       <div class="ch" data-id="${c.id}">
         <div class="r1"><div><h3>${esc(c.title)}</h3><div class="who">${esc(c.org)} · ${esc(ps.map(p=>p.app).join(' · '))}</div></div>
           <div class="amt num">${c.min?'min. ':''}${eur(amt)}<small>${ps.length} ${plural(ps.length,'projekt','projekty','projektov')}</small></div></div>
         <div class="r2">
-          ${c.submitted ? `<span class="badge teal">✓ Podané ${short(c.submitted)}</span>` : r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : '<span class="badge">termíny uplynuli</span>'}
+          ${sts.includes('Schválené') ? `<span class="badge teal">✓ Schválené</span>` : callDone(c) && sts.includes('Podané') ? `<span class="badge" style="background:#e3ecf6;color:#3f6fa3">Podané${subDate(c,c.projects[0].app)?' '+short(subDate(c,c.projects[0].app)):''} · čaká</span>` : callDone(c) ? `<span class="badge">Uzavreté</span>` : r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : '<span class="badge">termíny uplynuli</span>'}
           <span class="badge">${c.scheme==='dm'?'De minimis':'Mimo de minimis'}</span>
           ${c.state==='plan' ? '<span class="badge amb">Nevyhlásená</span>' : ''}
           ${lp ? `<span class="badge">${short(lp[0])} uplynulo</span>` : ''}
@@ -387,12 +444,15 @@ function renderVyzvy(){
       </div>
       <div class="cb">
         <div class="k"><div class="lbl">Výzva</div><p>${esc(c.name)}</p><code>${esc(c.code)}</code></div>
-        <div class="k"><div class="lbl">Termíny</div><dl>${c.submitted ? `<dt>Podané</dt><dd>✓ ${fmt(c.submitted)}</dd>` : ''}${c.rounds.map(x => `<dt>${esc(x[1])}</dt><dd>${fmt(x[0])} · ${days(x[0])<0?'uplynulo':inDays(days(x[0]))}</dd>`).join('')}</dl></div>
+        <div class="k"><div class="lbl">Termíny</div><dl>${c.rounds.map(x => `<dt>${esc(x[1])}</dt><dd>${fmt(x[0])} · ${days(x[0])<0?'uplynulo':inDays(days(x[0]))}</dd>`).join('')}</dl></div>
         <div class="k"><div class="lbl">Naše projekty</div>
         ${ps.map(p => { const cur = statusOf(c, p.app); return `<div class="proj">
           <div class="t"><span>${esc(p.app)}</span><span class="num">${c.min?'min. ':''}${eur(p.amt)}</span></div>
           <p>${esc(p.desc)}</p><p class="n">${esc(p.note)}</p>
-          <div class="st" data-c="${c.id}" data-a="${esc(p.app)}">${STATUSES.map(s => `<button class="${s===cur?'on':''}">${s}</button>`).join('')}</div></div>`; }).join('')}</div>
+          <div class="st" data-c="${c.id}" data-a="${esc(p.app)}">${STATUSES.map(s => `<button class="${s===cur?'on':''}">${s}</button>`).join('')}</div>
+          ${cur==='Podané' ? `<div class="substate">Podané${subDate(c,p.app)?' '+fmt(subDate(c,p.app)):''} · čakáme na výsledok hodnotenia</div>` : ''}
+          ${cur==='Schválené' ? `<div class="amtin"><span>Schválená suma €</span><input inputmode="numeric" data-k="amt:${c.id}:${esc(p.app)}" value="${okAmt(c,p)}"><button class="amtsave">Uložiť</button></div>` : ''}
+          ${cur==='Zamietnuté' ? `<div class="substate" style="color:var(--red)">Zamietnuté – zvážiť ďalšie kolo alebo inú výzvu</div>` : ''}</div>`; }).join('')}</div>
         <div class="k"><div class="lbl">Podmienky</div><dl>${c.cond.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>
         <div class="k"><div class="lbl">Úlohy</div>${c.todo.map((t,i) => taskHtml(c,i)).join('')}</div>
         <div class="note">${esc(c.note)}</div>
@@ -403,7 +463,12 @@ function renderVyzvy(){
   $$('.ch').forEach(h => h.onclick = () => { const id = h.dataset.id;
     openSet.has(id) ? openSet.delete(id) : openSet.add(id); h.parentNode.classList.toggle('open'); });
   $$('.st').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
-    setS('st:' + g.dataset.c + ':' + g.dataset.a, b.textContent); renderAll(); }));
+    const k = g.dataset.c + ':' + g.dataset.a;
+    setS('st:' + k, b.textContent);
+    if (b.textContent === 'Podané' && !getS('dt:' + k)){ const t = new Date(); setS('dt:' + k, t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')); }
+    renderAll(); }));
+  $$('.amtsave').forEach(b => b.onclick = () => { const inp = b.previousElementSibling; const v = String(inp.value).replace(/\D/g,'');
+    if (v && +v > 0){ setS(inp.dataset.k, v); renderAll(); } });
   bindTasks('#callList');
 }
 
@@ -432,9 +497,29 @@ function renderUlohy(){
     ${list.map(c => { const r = nextRound(c), n = r ? days(r[0]) : null;
       const dn = c.todo.filter((_,i)=>taskDone(c,i)).length;
       return `<div class="card tgroup"><div class="tgh"><div><b>${esc(c.title)}</b><div class="who" style="font-size:12px;color:var(--muted)">${esc(c.projects.map(p=>p.app).join(' · '))} · ${dn}/${c.todo.length}</div></div>
-        ${c.submitted ? `<span class="badge teal">✓ Podané</span>` : r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : ''}</div>
+        ${callDone(c) ? `<span class="badge teal">✓ Uzavreté</span>` : r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : ''}</div>
         ${c.todo.map((_,i) => taskHtml(c,i)).join('')}</div>`; }).join('')}`;
   bindTasks('#v-ulohy');
+}
+
+/* ---------- PROJEKTY ---------- */
+function renderProjekty(){
+  const AP = allProjects();
+  const req = sum(AP.filter(x => x.st==='ok').map(x => x.req)), got = sum(AP.filter(x => x.st==='ok').map(x => x.amt));
+  const decided = AP.filter(x => x.st==='ok' || x.s==='Zamietnuté').length;
+  const rate = decided ? Math.round(AP.filter(x => x.st==='ok').length / decided * 100) + ' %' : '–';
+  $('#v-projekty').innerHTML = `
+    <div class="kpis" style="margin-top:0">
+      <div class="card kpi"><div class="lbl">Schválené</div><b class="num" style="color:var(--teal)">${meur(got)}</b><small>${req && got !== req ? 'žiadané ' + meur(req) : 'zatiaľ žiadne' + (got ? '' : '')}</small></div>
+      <div class="card kpi"><div class="lbl">Úspešnosť</div><b class="num">${rate}</b><small>${decided ? 'z rozhodnutých žiadostí' : 'čaká sa na prvé výsledky'}</small></div>
+    </div>
+    ${STAGES.map(([k,l,col]) => { const items = AP.filter(x => x.st === k).sort((a,b) => (a.date||'9') < (b.date||'9') ? -1 : 1);
+      return `<div class="pgroup"><div class="pgh" style="--c:${col}"><h2><i></i>${l}</h2><span class="num">${meur(sum(items.map(x=>x.amt)))}</span></div>
+      <div class="card">${items.length ? items.map(x => `<div class="pitem" ${x.c?`onclick="openCall('${x.c.id}')"`:''}>
+        <b>${esc(x.app)} · ${esc(x.title)}</b><span class="a num">${x.min&&k==='prep'?'min. ':''}${eur(x.amt)}</span>
+        <small>${esc(x.desc)}${x.date && k!=='prep' ? ' · podané ' + fmt(x.date) : ''}${k==='ok' && x.req !== x.amt ? ' · žiadané ' + eur(x.req) : ''}${k==='no' ? ' · ' + esc(x.s) : ''}</small></div>`).join('')
+        : `<div class="empty">${k==='ok' ? 'Zatiaľ žiadny schválený projekt. Keď príde rozhodnutie, prepni stav projektu na „Schválené“ a zadaj schválenú sumu.' : 'Nič tu nie je.'}</div>`}</div></div>`; }).join('')}
+    <p class="foot">Stav projektu meníš vo výzve (záložka Výzvy → rozbaliť → stav). Zmeny sa zdieľajú so všetkými. Dotácie získané mimo tohto registra mi pošli do chatu a doplním ich sem.</p>`;
 }
 
 /* ---------- RIZIKÁ ---------- */
@@ -482,12 +567,12 @@ function openCall(id){ fApp = ''; fType = ''; openSet.add(id); renderVyzvy(); sh
 function filterApp(a){ fApp = a; fType = ''; renderVyzvy(); show('vyzvy'); }
 function renderAll(){
   $('#day').innerHTML = 'dnes<br>' + WD[today.getDay()] + ' ' + today.getDate() + '. ' + MON[today.getMonth()];
-  renderPrehlad(); renderVyzvy(); renderUlohy(); renderRizika();
+  renderPrehlad(); renderVyzvy(); renderProjekty(); renderUlohy(); renderRizika();
   const t = openTasks(); $('#taskDot').hidden = !t; $('#taskDot').textContent = t;
 }
 $$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 renderAll();
-show(['prehlad','vyzvy','ulohy','rizika'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'prehlad');
+show(['prehlad','vyzvy','projekty','ulohy','rizika'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'prehlad');
 
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
