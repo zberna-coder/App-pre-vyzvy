@@ -1,5 +1,5 @@
 // Offline podpora: najprv sieť (aby bola vždy aktuálna verzia), pri výpadku posledná uložená.
-const CACHE = 'dotacny-register-v3';
+const CACHE = 'dotacny-register-v4';
 const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -179,7 +179,7 @@ nav .dot{position:absolute;top:2px;left:calc(50% + 8px);background:var(--red);co
 
 <script>
 const calls = [
-  {id:'fve', org:'MIRRI', title:'Fotovoltika', name:'Podpora zariadení na výrobu elektriny zo slnečnej energie v transformujúcich sa regiónoch', code:'PSK-MIRRI-027-2026-DV-FST', scheme:'mimo', state:'id',
+  {id:'fve', submitted:'2026-12-13', org:'MIRRI', title:'Fotovoltika', name:'Podpora zariadení na výrobu elektriny zo slnečnej energie v transformujúcich sa regiónoch', code:'PSK-MIRRI-027-2026-DV-FST', scheme:'mimo', state:'id',
    rounds:[['2026-12-13','1. hodnotiace kolo'],['2027-01-13','2. kolo, ak výzva pokračuje']],
    projects:[{app:'BAMIPA',amt:500000,desc:'Fotovoltická elektráreň; prípadne batériové úložisko.',note:'Model iba FVE pri 65 %: oprávnené výdavky 769 231 €, vlastné zdroje 269 231 €. Pri strednom podniku (55 %): 909 091 € / 409 091 €.'}],
    cond:[['Vyhlásenie','13.11.2026'],['Alokácia','13 753 330 €'],['Intenzita FVE','65 % malý / 55 % stredný / 45 % veľký podnik*'],['Batérie','50 % pre malý podnik*'],['Výkon FVE','0,2 – 5 MW']],
@@ -187,7 +187,7 @@ const calls = [
    note:'* Finančné parametre z predchádzajúceho prehľadu; potvrdiť v záväznej dokumentácii. Model nezohľadňuje neoprávnené výdavky ani DPH.',
    links:[['ITMS21+ · dokumentácia','https://portal.itms21.sk/vyhlasena-vyzva/?id=3841'],['Eurofondy · informačný seminár','https://eurofondy.gov.sk/pozvanka-na-on-line-informacny-seminar-podpora-zariadeni-na-vyrobu-elektriny-zo-slnecnej-energie-v-transformujucich-sa-regionoch/'],['Odborný prehľad · termín a parametre','https://www.bltconsulting.sk/vyzvy/psk-mirri-027-fotovoltika-transformujuce-sa-regiony/']]},
 
-  {id:'dual', org:'MIRRI', title:'Duálne vzdelávanie', name:'Podpora spolupráce medzi MSP a strednými odbornými školami za účelom zlepšenia vzdelávania, odbornej prípravy a zručností', code:'PSK-MIRRI-026-2026-DV-FST', scheme:'dm', state:'id',
+  {id:'dual', submitted:'2026-12-13', org:'MIRRI', title:'Duálne vzdelávanie', name:'Podpora spolupráce medzi MSP a strednými odbornými školami za účelom zlepšenia vzdelávania, odbornej prípravy a zručností', code:'PSK-MIRRI-026-2026-DV-FST', scheme:'dm', state:'id',
    rounds:[['2026-12-13','1. hodnotiace kolo'],['2027-01-13','2. kolo, ak výzva pokračuje']],
    projects:[{app:'RUBBER',amt:165000,desc:'Technológie na praktické alebo duálne vzdelávanie.',note:'Model pri 80 %: oprávnené výdavky 206 250 €, vlastné zdroje 41 250 €.'},
              {app:'Alfa Pureo',amt:265000,desc:'Technológie na praktické alebo duálne vzdelávanie.',note:'Model pri 80 %: oprávnené výdavky 331 250 €, vlastné zdroje 66 250 €.'}],
@@ -256,11 +256,11 @@ const urg = n => n <= 7 ? 'red' : n <= 21 ? 'amb' : '';
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
 
 const projTotal = c => sum(c.projects.map(p => p.amt));
-const nextRound = c => c.rounds.find(r => days(r[0]) >= 0);
-const lastPast = c => c.rounds.filter(r => days(r[0]) < 0).pop();
-const statusOf = (c, app) => store('st:' + c.id + ':' + app) || STATUSES[0];
+const nextRound = c => c.submitted ? undefined : c.rounds.find(r => days(r[0]) >= 0);
+const lastPast = c => c.submitted ? undefined : c.rounds.filter(r => days(r[0]) < 0).pop();
+const statusOf = (c, app) => store('st:' + c.id + ':' + app) || (c.submitted ? 'Podané' : STATUSES[0]);
 const taskKey = (c, i) => 'task:' + c.id + ':' + i;
-const taskDone = (c, i) => store(taskKey(c, i)) === '1';
+const taskDone = (c, i) => { const v = store(taskKey(c, i)); return v === null ? !!c.submitted : v === '1'; };
 
 let fApp = '', fType = '', openSet = new Set();
 
@@ -289,7 +289,7 @@ function renderPrehlad(){
   const nProj = sum(calls.map(c => c.projects.length));
 
   // timeline of all upcoming rounds
-  const rows = calls.flatMap(c => c.rounds.filter(r => days(r[0]) >= 0).map(r => ({c, r})))
+  const rows = calls.filter(c => !c.submitted).flatMap(c => c.rounds.filter(r => days(r[0]) >= 0).map(r => ({c, r})))
     .sort((a,b) => days(a.r[0]) - days(b.r[0]));
 
   const appRows = APPS.map(a => {
@@ -349,7 +349,7 @@ function renderVyzvy(){
         <div class="r1"><div><h3>${esc(c.title)}</h3><div class="who">${esc(c.org)} · ${esc(ps.map(p=>p.app).join(' · '))}</div></div>
           <div class="amt num">${c.min?'min. ':''}${eur(amt)}<small>${ps.length} ${plural(ps.length,'projekt','projekty','projektov')}</small></div></div>
         <div class="r2">
-          ${r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : '<span class="badge">termíny uplynuli</span>'}
+          ${c.submitted ? `<span class="badge teal">✓ Podané ${short(c.submitted)}</span>` : r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : '<span class="badge">termíny uplynuli</span>'}
           <span class="badge">${c.scheme==='dm'?'De minimis':'Mimo de minimis'}</span>
           ${c.state==='plan' ? '<span class="badge amb">Nevyhlásená</span>' : ''}
           ${lp ? `<span class="badge">${short(lp[0])} uplynulo</span>` : ''}
@@ -358,7 +358,7 @@ function renderVyzvy(){
       </div>
       <div class="cb">
         <div class="k"><div class="lbl">Výzva</div><p>${esc(c.name)}</p><code>${esc(c.code)}</code></div>
-        <div class="k"><div class="lbl">Termíny</div><dl>${c.rounds.map(x => `<dt>${esc(x[1])}</dt><dd>${fmt(x[0])} · ${days(x[0])<0?'uplynulo':inDays(days(x[0]))}</dd>`).join('')}</dl></div>
+        <div class="k"><div class="lbl">Termíny</div><dl>${c.submitted ? `<dt>Podané</dt><dd>✓ ${fmt(c.submitted)}</dd>` : ''}${c.rounds.map(x => `<dt>${esc(x[1])}</dt><dd>${fmt(x[0])} · ${days(x[0])<0?'uplynulo':inDays(days(x[0]))}</dd>`).join('')}</dl></div>
         <div class="k"><div class="lbl">Naše projekty</div>
         ${ps.map(p => { const cur = statusOf(c, p.app); return `<div class="proj">
           <div class="t"><span>${esc(p.app)}</span><span class="num">${c.min?'min. ':''}${eur(p.amt)}</span></div>
@@ -403,7 +403,7 @@ function renderUlohy(){
     ${list.map(c => { const r = nextRound(c), n = r ? days(r[0]) : null;
       const dn = c.todo.filter((_,i)=>taskDone(c,i)).length;
       return `<div class="card tgroup"><div class="tgh"><div><b>${esc(c.title)}</b><div class="who" style="font-size:12px;color:var(--muted)">${esc(c.projects.map(p=>p.app).join(' · '))} · ${dn}/${c.todo.length}</div></div>
-        ${r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : ''}</div>
+        ${c.submitted ? `<span class="badge teal">✓ Podané</span>` : r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : ''}</div>
         ${c.todo.map((_,i) => taskHtml(c,i)).join('')}</div>`; }).join('')}`;
   bindTasks('#v-ulohy');
 }
