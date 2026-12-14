@@ -1,5 +1,5 @@
 // Offline podpora: najprv sieť (aby bola vždy aktuálna verzia), pri výpadku posledná uložená.
-const CACHE = 'dotacny-register-v4';
+const CACHE = 'dotacny-register-v5';
 const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -14,7 +14,8 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.startsWith('/api/')) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {

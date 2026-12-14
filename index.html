@@ -32,6 +32,7 @@ button{font:inherit;color:inherit}
 .top .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;max-width:820px;margin:0 auto}
 .top h1{font-size:19px;letter-spacing:-.01em}
 .top .sub{font-size:12px;color:#a9bccd}
+.sync{font-size:10.5px;margin-top:2px;color:#a9bccd}.sync[data-s=on]{color:#7fd3c4}.sync[data-s=err]{color:#ff9d8f}
 .top .day{font-size:12px;color:#7fd3c4;text-align:right;white-space:nowrap}
 main{max-width:820px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 90px)}
 .view{display:none}.view.on{display:block}
@@ -149,7 +150,7 @@ nav .dot{position:absolute;top:2px;left:calc(50% + 8px);background:var(--red);co
 <header class="top">
   <div class="row">
     <div><h1>Dotačné portfólio 2026/27</h1><div class="sub">BAMIPA · RUBBER · Alfa Pureo · OZ RKB</div></div>
-    <div class="day" id="day"></div>
+    <div class="day"><span id="day"></span><div id="sync" class="sync"></div></div>
   </div>
 </header>
 
@@ -253,14 +254,42 @@ const short = s => { const d = parse(s); return d.getDate() + '. ' + MON[d.getMo
 const plural = (n, one, few, many) => n === 1 ? one : (n >= 2 && n <= 4 ? few : many);
 const inDays = n => n === 0 ? 'dnes' : n === 1 ? 'zajtra' : 'o ' + n + ' ' + plural(n,'deň','dni','dní');
 const urg = n => n <= 7 ? 'red' : n <= 21 ? 'amb' : '';
+/* zdieľaný stav: server (/api/state) pre všetkých, inak len toto zariadenie */
+let shared = {}, sharedOn = false;
+function localKeys(){ try { return Object.keys(localStorage).filter(k => /^(st|task):/.test(k)); } catch(e){ return []; } }
+function getS(k){ if (sharedOn) return k in shared ? shared[k] : null; return store(k); }
+function setS(k, v){
+  if (!sharedOn){ store(k, v); return; }
+  shared[k] = v; setSync('saving');
+  fetch('/api/state', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({k, v})})
+    .then(r => { if (!r.ok) throw 0; setSync('on'); }).catch(() => setSync('err'));
+}
+function setSync(st){
+  const el = document.getElementById('sync'); if (!el) return;
+  el.textContent = {on:'● zdieľané', saving:'● ukladám…', err:'● neuložené – skús znova', off:'● len toto zariadenie'}[st];
+  el.dataset.s = st;
+}
+async function pull(first){
+  try {
+    const r = await fetch('/api/state', {cache:'no-store'}); if (!r.ok) throw 0;
+    const data = (await r.json()).state || {};
+    if (first){ // jednorazovo prenes staršie lokálne odkliknutia, ktoré na serveri ešte nie sú
+      for (const k of localKeys()) if (!(k in data)){ data[k] = store(k);
+        fetch('/api/state', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({k, v: data[k]})}).catch(()=>{}); }
+    }
+    const changed = JSON.stringify(data) !== JSON.stringify(shared) || !sharedOn;
+    shared = data; sharedOn = true; setSync('on');
+    if (changed) renderAll();
+  } catch(e){ if (!sharedOn) setSync('off'); }
+}
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
 
 const projTotal = c => sum(c.projects.map(p => p.amt));
 const nextRound = c => c.submitted ? undefined : c.rounds.find(r => days(r[0]) >= 0);
 const lastPast = c => c.submitted ? undefined : c.rounds.filter(r => days(r[0]) < 0).pop();
-const statusOf = (c, app) => store('st:' + c.id + ':' + app) || (c.submitted ? 'Podané' : STATUSES[0]);
+const statusOf = (c, app) => getS('st:' + c.id + ':' + app) || (c.submitted ? 'Podané' : STATUSES[0]);
 const taskKey = (c, i) => 'task:' + c.id + ':' + i;
-const taskDone = (c, i) => { const v = store(taskKey(c, i)); return v === null ? !!c.submitted : v === '1'; };
+const taskDone = (c, i) => { const v = getS(taskKey(c, i)); return v === null ? !!c.submitted : v === '1'; };
 
 let fApp = '', fType = '', openSet = new Set();
 
@@ -374,7 +403,7 @@ function renderVyzvy(){
   $$('.ch').forEach(h => h.onclick = () => { const id = h.dataset.id;
     openSet.has(id) ? openSet.delete(id) : openSet.add(id); h.parentNode.classList.toggle('open'); });
   $$('.st').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
-    store('st:' + g.dataset.c + ':' + g.dataset.a, b.textContent); renderAll(); }));
+    setS('st:' + g.dataset.c + ':' + g.dataset.a, b.textContent); renderAll(); }));
   bindTasks('#callList');
 }
 
@@ -386,7 +415,7 @@ function taskHtml(c, i){
 function bindTasks(root){
   $$(root + ' .task').forEach(t => t.onclick = () => {
     const c = calls.find(x => x.id === t.dataset.c), i = +t.dataset.i;
-    store(taskKey(c, i), taskDone(c, i) ? '0' : '1'); renderAll();
+    setS(taskKey(c, i), taskDone(c, i) ? '0' : '1'); renderAll();
   });
 }
 function openTasks(){ return sum(calls.filter(nextRound).map(c => c.todo.filter((_,i) => !taskDone(c,i)).length)); }
@@ -398,7 +427,7 @@ function renderUlohy(){
     <div class="card meter"><div class="lbl">Splnené úlohy</div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 8px"><b style="font-size:24px" class="num">${done} / ${all}</b><span class="badge teal">${Math.round(done/all*100)} %</span></div>
       <div class="pbar"><i style="width:${done/all*100}%"></i></div>
-      <p class="foot" style="margin-top:6px">Zoradené podľa najbližšieho termínu. Odškrtnutie sa ukladá v tomto zariadení.</p></div>
+      <p class="foot" style="margin-top:6px">Zoradené podľa najbližšieho termínu. Odškrtnutie uvidia všetci, ktorí majú appku.</p></div>
     <div style="height:12px"></div>
     ${list.map(c => { const r = nextRound(c), n = r ? days(r[0]) : null;
       const dn = c.todo.filter((_,i)=>taskDone(c,i)).length;
@@ -438,7 +467,7 @@ function renderRizika(){
       <p>Pravidlá STEP vylučujú bežnú sériovú výrobu komerčne dostupných riešení. Pri vstrekolisoch a mixéri treba preukázať väzbu na kritickú technológiu.</p></div>
     <div class="card risk"><h4><span class="badge amb">4</span>Výskum STEP – kapacita</h4>
       <p>Oprávnené sú mzdy + 30 % paušál. 800 000 € dotácie si vyžaduje rádovo ~1 mil. € miezd výskumníkov na projekt (podľa intenzity). Treba platné SK CRIS pre každého žiadateľa. Alfa Pureo zatiaľ nemá tému.</p></div>
-    <p class="foot">Metodika: interné ciele podľa zadania. „Vyhlásená“ znamená nájdený zodpovedajúci názov/kód výzvy, nie potvrdenie oprávnenosti. Všetky sumy sú orientačné ciele NFP, nie garantované dotácie. Termíny sa prepočítavajú podľa dnešného dátumu. Stav podania a úlohy sa ukladajú len v tomto zariadení. Záväzné prílohy a zmeny výziev overiť v ITMS21+ pred podaním. Register nie je živo napojený na ITMS.</p>`;
+    <p class="foot">Metodika: interné ciele podľa zadania. „Vyhlásená“ znamená nájdený zodpovedajúci názov/kód výzvy, nie potvrdenie oprávnenosti. Všetky sumy sú orientačné ciele NFP, nie garantované dotácie. Termíny sa prepočítavajú podľa dnešného dátumu. Stav podania a úlohy sa zdieľajú medzi všetkými zariadeniami (indikátor „zdieľané“ vpravo hore). Záväzné prílohy a zmeny výziev overiť v ITMS21+ pred podaním. Register nie je živo napojený na ITMS.</p>`;
 }
 
 /* ---------- navigácia ---------- */
@@ -464,6 +493,9 @@ const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platfo
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 if (isIOS && !standalone && !store('installHintClosed')) $('#install').hidden = false;
 $('#instClose').onclick = () => { $('#install').hidden = true; store('installHintClosed', '1'); };
+setSync('off'); pull(true);
+setInterval(() => { if (!document.hidden) pull(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
