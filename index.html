@@ -15,146 +15,169 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <style>
 :root{
-  --navy:#122a42;--ink:#1c2b3a;--muted:#5d6b7a;--line:#e1e7ee;--bg:#f2f5f8;--card:#fff;
-  --teal:#1f8f7e;--teal-bg:#e3f2ef;--amber:#b7791f;--amber-bg:#fdf6e7;--red:#c0392b;--red-bg:#fdecea;
-  --grey-bg:#eef1f4;
+  --navy:#122a42;--ink:#17222e;--muted:#5f6d7c;--line:#e3e8ee;--bg:#f3f5f8;--card:#fff;--soft:#eef1f5;
+  --teal:#1b8a79;--teal-bg:#e2f3ef;--amber:#a86a12;--amber-bg:#fcf3e2;--red:#c23a2b;--red-bg:#fdebe8;
+  --shadow:0 1px 2px rgba(16,32,48,.05);
 }
-*{box-sizing:border-box}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#e8eef4;--muted:#9aa8b6;--line:#26333f;--bg:#0d151d;--card:#16212c;--soft:#1d2a36;
+    --teal:#4cc3ae;--teal-bg:#123a35;--amber:#e3aa4f;--amber-bg:#3a2c14;--red:#ff7b6b;--red-bg:#3d1b18;--shadow:none}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 32px)}
-h1,h2,h3,h4{margin:0}
-.hero{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px}
-.eyebrow{font-size:11px;letter-spacing:.12em;color:#7fd3c4;font-weight:600;text-transform:uppercase}
-.hero h1{font-size:26px;margin:6px 0 4px}
-.hero p{margin:0;color:#c7d3df;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi.hl{background:var(--teal-bg);border-color:#bfe3dc}
-.kpi .l{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase}
-.kpi strong{display:block;font-size:22px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
-.kpi .s{font-size:12px;color:var(--muted)}
-section{margin-top:22px}
-.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
-.sh h2{font-size:19px}
-.sh span{font-size:12px;color:var(--muted)}
-.app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
-.app.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
-.app b{font-size:14px}
-.app strong{display:block;font-size:20px;margin:3px 0;font-variant-numeric:tabular-nums}
-.app .s{font-size:12px;color:var(--muted)}
-.bar{height:5px;background:var(--grey-bg);border-radius:3px;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal)}
-.urgent{background:var(--red-bg);border:1px solid #f3c4be;border-radius:14px;padding:12px 14px;margin-top:10px}
-.urgent b{color:var(--red)}
-.urgent ul{margin:6px 0 0;padding-left:18px}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
-.controls label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
-button.b,select{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
-.summary{font-size:12.5px;color:var(--muted);margin:4px 0 10px}
-.call{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
-.call.past{opacity:.75}
-.head{display:grid;grid-template-columns:54px 1fr auto;gap:12px;padding:12px 14px;cursor:pointer;align-items:start}
-.date{background:var(--grey-bg);border-radius:10px;text-align:center;padding:6px 0;line-height:1.1}
-.date .d{font-size:20px;font-weight:700}
-.date .m{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600}
-.date.red{background:var(--red-bg)}.date.red .d{color:var(--red)}
-.date.amb{background:var(--amber-bg)}.date.amb .d{color:var(--amber)}
-.org{font-size:11.5px;color:var(--muted)}
-.head h3{font-size:16px;margin:2px 0}
-.who{font-size:12.5px;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--grey-bg);color:var(--muted);font-weight:600}
-.tag.t{background:var(--teal-bg);color:var(--teal)}
-.tag.a{background:var(--amber-bg);color:var(--amber)}
-.tag.r{background:var(--red-bg);color:var(--red)}
-.amt{text-align:right}
-.amt strong{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.amt div{font-size:11.5px;color:var(--muted)}
-.chev{transition:transform .2s;display:inline-block;margin-top:4px}
-.call.open .chev{transform:rotate(180deg)}
-.body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
-.call.open .body{display:block}
-.k{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase;margin-top:12px}
-.body p{margin:4px 0}
-code{font:12.5px ui-monospace,Menlo,monospace;background:var(--grey-bg);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px}
-.proj{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
-.proj .top{display:flex;justify-content:space-between;gap:8px}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px}
+.top .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;max-width:820px;margin:0 auto}
+.top h1{font-size:19px;letter-spacing:-.01em}
+.top .sub{font-size:12px;color:#a9bccd}
+.top .day{font-size:12px;color:#7fd3c4;text-align:right;white-space:nowrap}
+main{max-width:820px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom) + 90px)}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:650}
+.sec{font-size:17px;font-weight:700;margin:22px 2px 10px}
+.num{font-variant-numeric:tabular-nums}
+/* hero */
+.hero{padding:16px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#123050,#1b5a6a)}
+.hero .lbl{color:#9fd8cc}
+.hero .big{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.hero .big b{font-size:44px;line-height:1;font-weight:750}
+.hero .big span{font-size:16px;color:#cfe3ee}
+.hero h2{font-size:19px;margin-top:6px}
+.hero .meta{font-size:13px;color:#cfe3ee;margin-top:2px}
+.hero .prog{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hero .pill{background:rgba(255,255,255,.14);border-radius:20px;padding:4px 10px;font-size:12.5px}
+.hero button{margin-top:12px;width:100%;border:0;border-radius:12px;padding:11px;background:#fff;color:#123050;font-weight:650}
+/* kpi */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.kpi{padding:12px 14px}
+.kpi b{display:block;font-size:21px;margin:4px 0 1px}
+.kpi small{font-size:12px;color:var(--muted)}
+/* timeline */
+.tl{padding:6px 14px}
+.tlrow{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.tlrow:last-child{border-bottom:0}
+.tld{font-weight:700;font-size:14px}.tld small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.tlt{font-size:14px;font-weight:600}.tlt small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.badge{font-size:11.5px;font-weight:650;border-radius:20px;padding:3px 9px;white-space:nowrap;background:var(--soft);color:var(--muted)}
+.badge.red{background:var(--red-bg);color:var(--red)}.badge.amb{background:var(--amber-bg);color:var(--amber)}.badge.teal{background:var(--teal-bg);color:var(--teal)}
+/* applicants */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.app{padding:12px 14px;text-align:left;cursor:pointer;width:100%}
+.app b{display:block;font-size:19px;margin:3px 0}
+.app small{font-size:12px;color:var(--muted);display:block}
+.seg{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:8px;background:var(--soft)}
+.seg i{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:8px 2px 0}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;background:var(--c)}
+/* chips */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 13px;font-size:13.5px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.count{font-size:12.5px;color:var(--muted);margin:2px 2px 10px}
+/* call card */
+.call{margin-bottom:10px;overflow:hidden}
+.ch{padding:13px 14px;cursor:pointer}
+.ch .r1{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ch h3{font-size:16.5px;line-height:1.25}
+.ch .amt{font-weight:700;font-size:16px;white-space:nowrap;text-align:right}
+.ch .amt small{display:block;font-weight:500;font-size:11.5px;color:var(--muted)}
+.ch .who{font-size:13px;color:var(--muted);margin-top:2px}
+.ch .r2{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.stbar{display:flex;gap:4px;margin-top:10px}
+.stbar i{flex:1;height:4px;border-radius:2px;background:var(--soft)}
+.stbar i.done{background:var(--teal)}.stbar i.wip{background:var(--amber)}.stbar i.no{background:var(--muted)}
+.cb{display:none;border-top:1px solid var(--line);padding:4px 14px 14px}
+.call.open .cb{display:block}
+.k{margin-top:14px}
+.cb p{margin-top:4px;font-size:14px}
+code{font:12.5px ui-monospace,Menlo,monospace;background:var(--soft);padding:3px 7px;border-radius:6px;display:inline-block;margin-top:6px;word-break:break-all}
+.proj{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-top:8px}
+.proj .t{display:flex;justify-content:space-between;gap:8px;font-weight:650}
 .proj p.n{font-size:12.5px;color:var(--muted)}
-.st{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
-.st button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 10px;color:var(--muted)}
-.st button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0}
-dt,dd{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
-dt{color:var(--muted);padding-right:12px}
-dd{margin:0;font-weight:500}
-.todo{background:var(--teal-bg);border-radius:10px;padding:10px 12px;margin-top:12px}
-.todo h4{font-size:14px}
-.todo ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
-.note{background:var(--amber-bg);border-left:3px solid var(--amber);border-radius:6px;padding:8px 10px;font-size:12.5px;margin-top:10px;color:#6b5a35}
-.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.links a{font-size:12.5px;color:var(--teal);background:var(--teal-bg);border-radius:8px;padding:6px 10px;text-decoration:none}
-details.warn{background:var(--amber-bg);border:1px solid #f0dcae;border-radius:14px;padding:12px 14px;margin-top:16px}
-details.warn summary{font-weight:700;cursor:pointer}
-details.warn p{font-size:13.5px;margin:10px 0 0}
-details.warn a{color:var(--amber)}
-.foot{font-size:12px;color:var(--muted);margin-top:16px}
-.install{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);background:var(--navy);color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9}
-.install:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--navy)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;background:var(--soft);border-radius:10px;padding:3px}
+.st button{border:0;background:none;border-radius:8px;padding:7px 2px;font-size:12px;color:var(--muted);cursor:pointer}
+.st button.on{background:var(--card);color:var(--ink);font-weight:650;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr}
+dt,dd{padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+dt{color:var(--muted);padding-right:14px}dd{margin:0;font-weight:500}
+.note{background:var(--amber-bg);border-radius:10px;padding:9px 11px;font-size:12.5px;margin-top:12px;color:var(--amber)}
+.links{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.links a{font-size:14px;color:var(--teal);background:var(--teal-bg);border-radius:10px;padding:10px 12px;text-decoration:none;display:flex;justify-content:space-between}
+/* tasks */
+.tgroup{padding:4px 14px 6px;margin-bottom:10px}
+.tgh{display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px;gap:8px}
+.tgh b{font-size:15px}
+.task{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.box{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--muted);margin-top:1px;display:grid;place-items:center;color:#fff;font-size:14px}
+.task.done .box{background:var(--teal);border-color:var(--teal)}
+.task.done span{color:var(--muted);text-decoration:line-through}
+.task span{font-size:14px}
+.pbar{height:5px;background:var(--soft);border-radius:3px;overflow:hidden;margin-bottom:4px}
+.pbar i{display:block;height:100%;background:var(--teal)}
+/* risks */
+.meter{padding:14px}
+.scn{margin-top:14px}
+.scn .h{display:flex;justify-content:space-between;font-size:13.5px;gap:8px}
+.scn .h b{white-space:nowrap}
+.track{position:relative;height:12px;background:var(--soft);border-radius:6px;margin-top:6px;overflow:hidden}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:6px}
+.lim{position:relative;height:0}
+.lim:after{content:"limit 300 000 €";position:absolute;font-size:10.5px;color:var(--muted);top:2px;transform:translateX(-50%);left:var(--x);white-space:nowrap}
+.limline{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);left:var(--x)}
+.risk{padding:13px 14px;margin-bottom:10px}
+.risk h4{font-size:15px;display:flex;gap:8px;align-items:center}
+.risk p{font-size:13.5px;margin-top:6px;color:var(--ink)}
+.risk a{color:var(--teal)}
+.foot{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.5}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+nav button{border:0;background:none;padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--muted);cursor:pointer;position:relative}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--teal);font-weight:650}
+nav .dot{position:absolute;top:2px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:10px;font-weight:700;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.install{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);background:var(--navy);color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:9}
 .install button{position:absolute;right:6px;top:6px;background:none;border:0;color:#c7d3df;font-size:20px;padding:4px 8px}
-.share{display:inline-block;border:1.5px solid #fff;border-radius:3px;width:12px;height:12px;vertical-align:-1px;position:relative;margin:0 2px}
-@media (min-width:700px){.grid4{grid-template-columns:repeat(4,1fr)}}
-@media print{.controls,.install,.st{display:none!important}.call .body{display:block!important}body{background:#fff}}
+@media (min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}.apps{grid-template-columns:repeat(4,1fr)}}
+@media print{nav,.install,.st,.chips{display:none!important}.view{display:block!important}.cb{display:block!important}.top{position:static}}
 </style>
 </head>
 <body>
+<header class="top">
+  <div class="row">
+    <div><h1>Dotačné portfólio 2026/27</h1><div class="sub">BAMIPA · RUBBER · Alfa Pureo · OZ RKB</div></div>
+    <div class="day" id="day"></div>
+  </div>
+</header>
+
 <main>
-  <header class="hero">
-    <div class="eyebrow">Interný register · Program Slovensko</div>
-    <h1>Dotačné portfólio 2026/2027</h1>
-    <p>BAMIPA · RUBBER · Alfa Pureo · OZ RKB &nbsp;|&nbsp; Údaje k&nbsp;7.&nbsp;12.&nbsp;2026 · <span id="today"></span></p>
-  </header>
-
-  <div class="grid grid4" id="kpis"></div>
-  <div id="urgent"></div>
-
-  <section>
-    <div class="sh"><h2>Prehľad podľa žiadateľa</h2><span>Ťuknutím vyfiltruješ</span></div>
-    <div class="grid" id="apps"></div>
+  <section class="view" id="v-prehlad"></section>
+  <section class="view" id="v-vyzvy">
+    <div class="chips" id="chApp"></div>
+    <div class="chips" id="chType"></div>
+    <p class="count" id="count"></p>
+    <div id="callList"></div>
   </section>
-
-  <section>
-    <div class="sh"><h2>Výzvy podľa termínu</h2><span>Ťukni na výzvu</span></div>
-    <div class="controls">
-      <button class="b" id="all">Všetky výzvy</button>
-      <label>Schéma <select id="fScheme"><option value="">Všetky</option><option value="dm">De minimis</option><option value="mimo">Mimo de minimis</option></select></label>
-      <label>Stav <select id="fState"><option value="">Všetky</option><option value="id">Vyhlásené</option><option value="plan">Plánované / overiť</option></select></label>
-      <button class="b" id="exp">Rozbaliť</button>
-      <button class="b" id="col">Zbaliť</button>
-      <button class="b" id="prt">Tlačiť</button>
-    </div>
-    <p class="summary" id="summary"></p>
-    <div id="calls"></div>
-  </section>
-
-  <details class="warn">
-    <summary>! Štyri veci, ktoré musíme preveriť</summary>
-    <p><b>1. Produktívne investície STEP:</b> výzva je len v harmonograme MH SR (25 mil. €), nie je vyhlásená a nemá overený kód. Preto jej 1 600 000 € nie je v hlavnom cieli, ale vedieme ju zvlášť ako plán. Overiť uzávierku, minimálnu dotáciu, schému a oprávnenosť technológií.</p>
-    <p><b>2. De minimis:</b> limit je 300 000 € na jediný podnik za tri roky (<a href="https://eur-lex.europa.eu/eli/reg/2023/2831/oj?locale=sk" target="_blank" rel="noopener">Nariadenie EÚ 2023/2831 ↗</a>). Ak BAMIPA a RUBBER tvoria jediný podnik, plánovaných 365 000 € prekročí limit o 65 000 €. Ak k nim patrí aj Alfa Pureo, je to 630 000 €, teda o 330 000 € nad limit, aj bez predchádzajúcej pomoci. Prepojenosť ovplyvňuje aj veľkosť podniku a intenzitu pomoci (napr. FVE 65 % vs. 55 %).</p>
-    <p><b>3. Výskum STEP:</b> platné osvedčenia SK CRIS, oprávnenosť tém podľa STEP a reálne mzdové rozpočty. Oprávnené sú mzdy + 30 % paušál, takže 800 000 € dotácie si vyžaduje rádovo okolo 1 mil. € miezd výskumníkov na projekt (závisí od intenzity). Alfa Pureo ešte nemá tému.</p>
-    <p><b>4. Stroje cez STEP:</b> pravidlá STEP vylučujú bežnú sériovú výrobu komerčne dostupných riešení. Pri vstrekolisoch a mixéri treba preukázať väzbu na kritickú technológiu.</p>
-  </details>
-
-  <p class="foot">Metodika: interné ciele podľa zadania. „Vyhlásená“ znamená nájdený zodpovedajúci názov/kód výzvy, nie potvrdenie oprávnenosti. Všetky sumy sú orientačné ciele NFP, nie garantované dotácie. Termíny a odpočet sa prepočítavajú podľa dnešného dátumu. Stav podania (rozpracované/podané) sa ukladá len v tomto zariadení. Záväzné prílohy a zmeny výziev treba overiť v ITMS21+ pred podaním. Register nie je živo napojený na ITMS.</p>
+  <section class="view" id="v-ulohy"></section>
+  <section class="view" id="v-rizika"></section>
 </main>
+
+<nav>
+  <button data-v="prehlad"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Prehľad</button>
+  <button data-v="vyzvy"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Výzvy</button>
+  <button data-v="ulohy"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg>Úlohy<span class="dot" id="taskDot" hidden></span></button>
+  <button data-v="rizika"><svg viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.1"/></svg>Riziká</button>
+</nav>
 
 <div class="install" id="install" hidden>
   <button id="instClose" aria-label="Zavrieť">×</button>
-  <b>Pridaj si register na plochu:</b> ťukni dole na <span class="share"></span> <b>Zdieľať</b> a potom <b>Pridať na plochu</b>.
+  <b>Pridaj si register na plochu:</b> v Safari ťukni na <b>Zdieľať</b> → <b>Pridať na plochu</b>.
 </div>
 
 <script>
-const DATA_DATE = '2026-12-07';
 const calls = [
   {id:'fve', org:'MIRRI', title:'Fotovoltika', name:'Podpora zariadení na výrobu elektriny zo slnečnej energie v transformujúcich sa regiónoch', code:'PSK-MIRRI-027-2026-DV-FST', scheme:'mimo', state:'id',
    rounds:[['2026-12-13','1. hodnotiace kolo'],['2027-01-13','2. kolo, ak výzva pokračuje']],
@@ -208,135 +231,239 @@ const calls = [
    note:'MH SR uvádza uzávierku 15.01.2027; 08.01.2027 je interný termín. 800 000 € na projekt je horná hranica NFP, nie garantovaná dotácia. Skontrolovať prílohy k SK CRIS.',
    links:[['MH SR · oficiálna výzva a dokumentácia','https://www.mhsr.sk/eu-a-fondy/eurofondy/programove-obdobie-2021-2027/vyzvy/vyhlasene-vyzvy/vyzva-step-psk-13-vyskum-vyvoj'],['MH SR · tlačová správa','https://www.mhsr.sk/press/mh-sr-vyhlasuje-novu-vyzvu-za-15-milionov-eur-na-podporu-inovacii-slovenske-podniky-mozu-ziskat-az-800-tisic-eur-na-projekt']]}
 ];
+
 const APPS = ['BAMIPA','RUBBER','Alfa Pureo','OZ RKB'];
-const MON = ['JAN','FEB','MAR','APR','MÁJ','JÚN','JÚL','AUG','SEP','OKT','NOV','DEC'];
+const MON = ['jan','feb','mar','apr','máj','jún','júl','aug','sep','okt','nov','dec'];
+const WD = ['ne','po','ut','st','št','pi','so'];
 const STATUSES = ['Nezačaté','Rozpracované','Podané','Nepodáme'];
+const DM_LIMIT = 300000;
+const C_DM = '#1b8a79', C_MIMO = '#3f6fa3', C_PLAN = '#c99a45';
 
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const sum = a => a.reduce((x,y) => x+y, 0);
 const eur = n => n.toLocaleString('sk-SK').replace(/ /g,' ') + ' €';
+const meur = n => n >= 1e6 ? (n/1e6).toLocaleString('sk-SK',{maximumFractionDigits:2}) + ' mil. €' : eur(n);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today = new Date(); today.setHours(0,0,0,0);
 const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const days = s => Math.round((parse(s) - today) / 864e5);
 const fmt = s => { const d = parse(s); return d.getDate() + '. ' + (d.getMonth()+1) + '. ' + d.getFullYear(); };
-
+const short = s => { const d = parse(s); return d.getDate() + '. ' + MON[d.getMonth()]; };
+const plural = (n, one, few, many) => n === 1 ? one : (n >= 2 && n <= 4 ? few : many);
+const inDays = n => n === 0 ? 'dnes' : n === 1 ? 'zajtra' : 'o ' + n + ' ' + plural(n,'deň','dni','dní');
+const urg = n => n <= 7 ? 'red' : n <= 21 ? 'amb' : '';
 function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
 
-let fApp = '', openSet = new Set();
+const projTotal = c => sum(c.projects.map(p => p.amt));
+const nextRound = c => c.rounds.find(r => days(r[0]) >= 0);
+const lastPast = c => c.rounds.filter(r => days(r[0]) < 0).pop();
+const statusOf = (c, app) => store('st:' + c.id + ':' + app) || STATUSES[0];
+const taskKey = (c, i) => 'task:' + c.id + ':' + i;
+const taskDone = (c, i) => store(taskKey(c, i)) === '1';
 
-function nextRound(c){
-  const up = c.rounds.find(r => days(r[0]) >= 0);
-  const past = c.rounds.filter(r => days(r[0]) < 0);
-  return {up, lastPast: past[past.length-1]};
-}
-function countdown(n){
-  if (n === 0) return 'dnes';
-  if (n === 1) return 'zajtra';
-  if (n < 5) return 'o ' + n + ' dni';
-  return 'o ' + n + ' dní';
-}
-const sum = arr => arr.reduce((a,b) => a+b, 0);
+let fApp = '', fType = '', openSet = new Set();
 
-function renderTop(){
-  $('#today').textContent = 'dnes\u00a0' + today.getDate() + '.\u00a0' + (today.getMonth()+1) + '.\u00a0' + today.getFullYear();
-  const confirmed = calls.filter(c => c.state === 'id');
-  const plan = calls.filter(c => c.state === 'plan');
-  const tot = c => sum(c.projects.map(p => p.amt));
-  const main = sum(confirmed.map(tot)), pipe = sum(plan.map(tot));
-  const dm = sum(calls.filter(c => c.scheme==='dm').map(tot));
-  const mimo = sum(confirmed.filter(c => c.scheme==='mimo').map(tot));
+/* ---------- PREHĽAD ---------- */
+function renderPrehlad(){
+  const sorted = calls.filter(nextRound).sort((a,b) => days(nextRound(a)[0]) - days(nextRound(b)[0]));
+  const top = sorted[0];
+  let hero = '';
+  if (top){
+    const r = nextRound(top), n = days(r[0]);
+    const doneT = top.todo.filter((_,i) => taskDone(top,i)).length;
+    const st = top.projects.map(p => statusOf(top, p.app));
+    hero = `<div class="hero">
+      <div class="lbl">Najbližší termín</div>
+      <div class="big"><b class="num">${n}</b><span>${plural(n,'deň','dni','dní')} · ${WD[parse(r[0]).getDay()]} ${fmt(r[0])}</span></div>
+      <h2>${esc(top.title)}</h2>
+      <div class="meta">${esc(top.projects.map(p=>p.app).join(' · '))} · ${esc(r[1])} · ${top.min?'min. ':''}${eur(projTotal(top))}</div>
+      <div class="prog"><span class="pill">Úlohy ${doneT}/${top.todo.length}</span>${st.map((s,i) => `<span class="pill">${esc(top.projects[i].app)}: ${s}</span>`).join('')}</div>
+      <button onclick="openCall('${top.id}')">Otvoriť výzvu</button></div>`;
+  }
+  const conf = calls.filter(c => c.state === 'id'), plan = calls.filter(c => c.state === 'plan');
+  const main = sum(conf.map(projTotal)), pipe = sum(plan.map(projTotal));
+  const dm = sum(calls.filter(c => c.scheme === 'dm').map(projTotal));
+  const mimo = sum(conf.filter(c => c.scheme === 'mimo').map(projTotal));
+  const submitted = sum(calls.map(c => c.projects.filter(p => statusOf(c,p.app) === 'Podané').length));
   const nProj = sum(calls.map(c => c.projects.length));
-  $('#kpis').innerHTML = `
-    <div class="kpi hl"><div class="l">Cieľ – vyhlásené výzvy</div><strong>${eur(main)}</strong><div class="s">+ ${eur(pipe)} plán STEP · nie schválené</div></div>
-    <div class="kpi"><div class="l">Výzvy / projekty</div><strong>${calls.length} / ${nProj}</strong><div class="s">${confirmed.length} vyhlásených · ${plan.length} plánovaná</div></div>
-    <div class="kpi"><div class="l">De minimis</div><strong>${eur(dm)}</strong><div class="s">${sum(calls.filter(c=>c.scheme==='dm').map(c=>c.projects.length))} projekty · limity overiť</div></div>
-    <div class="kpi"><div class="l">Mimo de minimis</div><strong>${eur(mimo)}</strong><div class="s">bez ${eur(pipe)} plánovaných v STEP</div></div>`;
 
-  // urgent: upcoming deadlines within 21 days
-  const urg = calls.map(c => ({c, r: nextRound(c)})).filter(x => x.r.up && days(x.r.up[0]) <= 21)
-    .sort((a,b) => days(a.r.up[0]) - days(b.r.up[0]));
-  $('#urgent').innerHTML = urg.length ? `<div class="urgent"><b>Najbližšie termíny</b><ul>${urg.map(x =>
-    `<li><b>${countdown(days(x.r.up[0]))}</b> (${fmt(x.r.up[0])}) – ${esc(x.c.title)}, ${esc(x.r.up[1])}</li>`).join('')}</ul></div>` : '';
+  // timeline of all upcoming rounds
+  const rows = calls.flatMap(c => c.rounds.filter(r => days(r[0]) >= 0).map(r => ({c, r})))
+    .sort((a,b) => days(a.r[0]) - days(b.r[0]));
 
-  const maxA = Math.max(...APPS.map(a => sum(calls.flatMap(c => c.projects).filter(p => p.app===a).map(p => p.amt))));
-  $('#apps').innerHTML = APPS.map(a => {
-    const ps = calls.flatMap(c => c.projects.map(p => ({...p, c}))).filter(p => p.app === a);
+  const appRows = APPS.map(a => {
+    const ps = calls.flatMap(c => c.projects.filter(p => p.app === a).map(p => ({...p, c})));
     const t = sum(ps.map(p => p.amt));
     const d = sum(ps.filter(p => p.c.scheme==='dm').map(p => p.amt));
     const pl = sum(ps.filter(p => p.c.state==='plan').map(p => p.amt));
-    return `<button class="app ${fApp===a?'on':''}" data-app="${esc(a)}"><b>${esc(a)}</b><strong>${eur(t)}</strong>
-      <div class="s">${ps.length} ${ps.length===1?'projekt':'projekty'} · de minimis ${eur(d)}${pl?` · z toho plán ${eur(pl)}`:''}</div>
-      <div class="bar"><i style="width:${Math.round(t/maxA*100)}%"></i></div></button>`;
+    const mi = t - d - pl;
+    return `<button class="card app" onclick="filterApp('${a}')"><div class="lbl">${esc(a)}</div><b class="num">${meur(t)}</b>
+      <small>${ps.length} ${plural(ps.length,'projekt','projekty','projektov')}</small>
+      <div class="seg">${[[d,C_DM],[mi,C_MIMO],[pl,C_PLAN]].map(([v,col]) => v ? `<i style="width:${v/t*100}%;background:${col}"></i>` : '').join('')}</div></button>`;
   }).join('');
-  document.querySelectorAll('.app').forEach(b => b.onclick = () => { fApp = fApp === b.dataset.app ? '' : b.dataset.app; render(); });
+
+  $('#v-prehlad').innerHTML = `${hero}
+    <div class="kpis">
+      <div class="card kpi"><div class="lbl">Cieľ · vyhlásené</div><b class="num">${meur(main)}</b><small>+ ${meur(pipe)} plán STEP</small></div>
+      <div class="card kpi"><div class="lbl">Podané projekty</div><b class="num">${submitted} / ${nProj}</b><small>${calls.length} výziev · ${conf.length} vyhlásených</small></div>
+      <div class="card kpi"><div class="lbl">De minimis</div><b class="num">${meur(dm)}</b><small>limit treba overiť ⚠︎</small></div>
+      <div class="card kpi"><div class="lbl">Mimo de minimis</div><b class="num">${meur(mimo)}</b><small>bez plánu STEP</small></div>
+    </div>
+    <h2 class="sec">Nasledujúce termíny</h2>
+    <div class="card tl">${rows.map(({c,r}) => { const n = days(r[0]); return `
+      <div class="tlrow" onclick="openCall('${c.id}')">
+        <div class="tld">${short(r[0])}<small>${WD[parse(r[0]).getDay()]}</small></div>
+        <div class="tlt">${esc(c.title)}<small>${esc(r[1])} · ${esc(c.projects.map(p=>p.app).join(', '))}</small></div>
+        <span class="badge ${urg(n)}">${inDays(n)}</span></div>`; }).join('')}</div>
+    <h2 class="sec">Podľa žiadateľa</h2>
+    <div class="apps">${appRows}</div>
+    <div class="legend"><span style="--c:${C_DM}">de minimis</span><span style="--c:${C_MIMO}">mimo de minimis</span><span style="--c:${C_PLAN}">plán STEP</span></div>
+    <p class="foot">Údaje z registra k 7. 12. 2026. Všetky sumy sú orientačné ciele NFP, nie schválené dotácie.</p>`;
 }
 
-function renderCalls(){
-  const fs = $('#fScheme').value, fst = $('#fState').value;
-  let list = calls.filter(c => (!fs || c.scheme===fs) && (!fst || c.state===fst) && (!fApp || c.projects.some(p => p.app===fApp)));
-  list = list.map(c => ({c, r: nextRound(c)})).sort((a,b) => {
-    if (!a.r.up && !b.r.up) return 0; if (!a.r.up) return 1; if (!b.r.up) return -1;
-    return days(a.r.up[0]) - days(b.r.up[0]);
-  });
-  const nP = sum(list.map(x => x.c.projects.filter(p => !fApp || p.app===fApp).length));
-  const amt = sum(list.map(x => sum(x.c.projects.filter(p => !fApp || p.app===fApp).map(p => p.amt))));
-  $('#summary').textContent = `${fApp || 'Všetci žiadatelia'} · ${list.length} z ${calls.length} výziev · ${nP} projektov · ${eur(amt)}`;
+/* ---------- VÝZVY ---------- */
+function renderChips(){
+  const types = [['','Všetky'],['dm','De minimis'],['mimo','Mimo de minimis'],['plan','Plánované']];
+  $('#chApp').innerHTML = ['', ...APPS].map(a => `<button class="chip ${fApp===a?'on':''}" data-a="${esc(a)}">${a || 'Všetci'}</button>`).join('');
+  $('#chType').innerHTML = types.map(([k,l]) => `<button class="chip ${fType===k?'on':''}" data-t="${k}">${l}</button>`).join('');
+  $$('#chApp .chip').forEach(b => b.onclick = () => { fApp = b.dataset.a; renderVyzvy(); });
+  $$('#chType .chip').forEach(b => b.onclick = () => { fType = b.dataset.t; renderVyzvy(); });
+}
+function renderVyzvy(){
+  renderChips();
+  let list = calls.filter(c => (!fApp || c.projects.some(p => p.app===fApp)) &&
+    (!fType || (fType==='plan' ? c.state==='plan' : c.scheme===fType)));
+  list.sort((a,b) => { const ra = nextRound(a), rb = nextRound(b);
+    if (!ra) return 1; if (!rb) return -1; return days(ra[0]) - days(rb[0]); });
+  const projs = list.flatMap(c => c.projects.filter(p => !fApp || p.app===fApp));
+  $('#count').textContent = `${list.length} ${plural(list.length,'výzva','výzvy','výziev')} · ${projs.length} ${plural(projs.length,'projekt','projekty','projektov')} · ${eur(sum(projs.map(p=>p.amt)))}`;
 
-  $('#calls').innerHTML = list.map(({c, r}) => {
-    const projs = c.projects.filter(p => !fApp || p.app===fApp);
-    const amt = sum(projs.map(p => p.amt));
-    const show = r.up || r.lastPast;
-    const dd = parse(show[0]), n = days(show[0]);
-    const cls = !r.up ? '' : n <= 7 ? 'red' : n <= 21 ? 'amb' : '';
-    const pastTag = r.lastPast ? `<span class="tag r">${esc(r.lastPast[1])} ${fmt(r.lastPast[0])} uplynulo</span>` : '';
-    const nextLbl = r.up ? `${esc(c.org)} · ${esc(r.up[1])} · ${countdown(n)}` : `${esc(c.org)} · všetky termíny uplynuli`;
-    return `<div class="call ${openSet.has(c.id)?'open':''} ${!r.up?'past':''}" data-id="${c.id}">
-      <div class="head">
-        <div class="date ${cls}"><div class="d">${String(dd.getDate()).padStart(2,'0')}</div><div class="m">${MON[dd.getMonth()]}</div></div>
-        <div><div class="org">${nextLbl}</div><h3>${esc(c.title)}</h3><div class="who">${projs.map(p=>esc(p.app)).join(' · ')}</div>
-          <div class="tags">${c.state==='id'?'<span class="tag t">Vyhlásená</span>':'<span class="tag a">STEP · plánovaná výzva</span>'}
-          <span class="tag">${c.scheme==='dm'?'De minimis':'Mimo de minimis'}${c.state==='plan'?' *':''}</span>${pastTag}</div></div>
-        <div class="amt"><strong>${c.min?'min. ':''}${eur(amt)}</strong><div>${projs.length} ${projs.length===1?'projekt':'projekty'}</div><span class="chev">⌄</span></div>
+  $('#callList').innerHTML = list.map(c => {
+    const r = nextRound(c), lp = lastPast(c), n = r ? days(r[0]) : null;
+    const ps = c.projects.filter(p => !fApp || p.app===fApp);
+    const amt = sum(ps.map(p => p.amt));
+    const stCls = s => s==='Podané'?'done':s==='Rozpracované'?'wip':s==='Nepodáme'?'no':'';
+    return `<div class="card call ${openSet.has(c.id)?'open':''}" id="call-${c.id}">
+      <div class="ch" data-id="${c.id}">
+        <div class="r1"><div><h3>${esc(c.title)}</h3><div class="who">${esc(c.org)} · ${esc(ps.map(p=>p.app).join(' · '))}</div></div>
+          <div class="amt num">${c.min?'min. ':''}${eur(amt)}<small>${ps.length} ${plural(ps.length,'projekt','projekty','projektov')}</small></div></div>
+        <div class="r2">
+          ${r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : '<span class="badge">termíny uplynuli</span>'}
+          <span class="badge">${c.scheme==='dm'?'De minimis':'Mimo de minimis'}</span>
+          ${c.state==='plan' ? '<span class="badge amb">Nevyhlásená</span>' : ''}
+          ${lp ? `<span class="badge">${short(lp[0])} uplynulo</span>` : ''}
+        </div>
+        <div class="stbar">${c.projects.map(p => `<i class="${stCls(statusOf(c,p.app))}"></i>`).join('')}</div>
       </div>
-      <div class="body">
-        <div class="k">Názov a kód výzvy</div><p>${esc(c.name)}</p><code>${esc(c.code)}</code>
-        <div class="k">Termíny</div><dl>${c.rounds.map(x => `<dt>${esc(x[1])}</dt><dd>${fmt(x[0])} ${days(x[0])<0?'– uplynulo':'– '+countdown(days(x[0]))}</dd>`).join('')}</dl>
-        <div class="k">Naše projekty</div>
-        ${projs.map(p => { const key = 'st:'+c.id+':'+p.app; const cur = store(key) || STATUSES[0];
-          return `<div class="proj"><div class="top"><b>${esc(p.app)}</b><b>${c.min?'min. ':''}${eur(p.amt)}</b></div>
+      <div class="cb">
+        <div class="k"><div class="lbl">Výzva</div><p>${esc(c.name)}</p><code>${esc(c.code)}</code></div>
+        <div class="k"><div class="lbl">Termíny</div><dl>${c.rounds.map(x => `<dt>${esc(x[1])}</dt><dd>${fmt(x[0])} · ${days(x[0])<0?'uplynulo':inDays(days(x[0]))}</dd>`).join('')}</dl></div>
+        <div class="k"><div class="lbl">Naše projekty</div>
+        ${ps.map(p => { const cur = statusOf(c, p.app); return `<div class="proj">
+          <div class="t"><span>${esc(p.app)}</span><span class="num">${c.min?'min. ':''}${eur(p.amt)}</span></div>
           <p>${esc(p.desc)}</p><p class="n">${esc(p.note)}</p>
-          <div class="st" data-key="${esc(key)}">${STATUSES.map(s => `<button class="${s===cur?'on':''}">${s}</button>`).join('')}</div></div>`; }).join('')}
-        <div class="k">Podmienky</div><dl>${c.cond.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
-        <div class="todo"><h4>Čo treba vyriešiť</h4><ul>${c.todo.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+          <div class="st" data-c="${c.id}" data-a="${esc(p.app)}">${STATUSES.map(s => `<button class="${s===cur?'on':''}">${s}</button>`).join('')}</div></div>`; }).join('')}</div>
+        <div class="k"><div class="lbl">Podmienky</div><dl>${c.cond.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></div>
+        <div class="k"><div class="lbl">Úlohy</div>${c.todo.map((t,i) => taskHtml(c,i)).join('')}</div>
         <div class="note">${esc(c.note)}</div>
-        <div class="k">Dokumentácia a zdroje</div>
-        <div class="links">${c.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</div>
+        <div class="k"><div class="lbl">Dokumentácia</div><div class="links">${c.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener"><span>${esc(l[0])}</span><span>↗</span></a>`).join('')}</div></div>
       </div></div>`;
   }).join('');
 
-  document.querySelectorAll('.call .head').forEach(h => h.onclick = () => {
-    const id = h.parentNode.dataset.id; openSet.has(id) ? openSet.delete(id) : openSet.add(id); h.parentNode.classList.toggle('open');
-  });
-  document.querySelectorAll('.st').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = e => {
-    e.stopPropagation(); store(g.dataset.key, b.textContent);
-    g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  }));
+  $$('.ch').forEach(h => h.onclick = () => { const id = h.dataset.id;
+    openSet.has(id) ? openSet.delete(id) : openSet.add(id); h.parentNode.classList.toggle('open'); });
+  $$('.st').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = () => {
+    store('st:' + g.dataset.c + ':' + g.dataset.a, b.textContent); renderAll(); }));
+  bindTasks('#callList');
 }
 
-function render(){ renderTop(); renderCalls(); }
-$('#fScheme').onchange = renderCalls; $('#fState').onchange = renderCalls;
-$('#all').onclick = () => { fApp=''; $('#fScheme').value=''; $('#fState').value=''; render(); };
-$('#exp').onclick = () => { calls.forEach(c => openSet.add(c.id)); renderCalls(); };
-$('#col').onclick = () => { openSet.clear(); renderCalls(); };
-$('#prt').onclick = () => window.print();
-render();
+/* ---------- ÚLOHY ---------- */
+function taskHtml(c, i){
+  const d = taskDone(c, i);
+  return `<div class="task ${d?'done':''}" data-c="${c.id}" data-i="${i}"><div class="box">${d?'✓':''}</div><span>${esc(c.todo[i])}</span></div>`;
+}
+function bindTasks(root){
+  $$(root + ' .task').forEach(t => t.onclick = () => {
+    const c = calls.find(x => x.id === t.dataset.c), i = +t.dataset.i;
+    store(taskKey(c, i), taskDone(c, i) ? '0' : '1'); renderAll();
+  });
+}
+function openTasks(){ return sum(calls.filter(nextRound).map(c => c.todo.filter((_,i) => !taskDone(c,i)).length)); }
+function renderUlohy(){
+  const list = calls.slice().sort((a,b) => { const ra = nextRound(a), rb = nextRound(b);
+    if (!ra) return 1; if (!rb) return -1; return days(ra[0]) - days(rb[0]); });
+  const all = sum(calls.map(c => c.todo.length)), done = sum(calls.map(c => c.todo.filter((_,i)=>taskDone(c,i)).length));
+  $('#v-ulohy').innerHTML = `
+    <div class="card meter"><div class="lbl">Splnené úlohy</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 8px"><b style="font-size:24px" class="num">${done} / ${all}</b><span class="badge teal">${Math.round(done/all*100)} %</span></div>
+      <div class="pbar"><i style="width:${done/all*100}%"></i></div>
+      <p class="foot" style="margin-top:6px">Zoradené podľa najbližšieho termínu. Odškrtnutie sa ukladá v tomto zariadení.</p></div>
+    <div style="height:12px"></div>
+    ${list.map(c => { const r = nextRound(c), n = r ? days(r[0]) : null;
+      const dn = c.todo.filter((_,i)=>taskDone(c,i)).length;
+      return `<div class="card tgroup"><div class="tgh"><div><b>${esc(c.title)}</b><div class="who" style="font-size:12px;color:var(--muted)">${esc(c.projects.map(p=>p.app).join(' · '))} · ${dn}/${c.todo.length}</div></div>
+        ${r ? `<span class="badge ${urg(n)}">${short(r[0])} · ${inDays(n)}</span>` : ''}</div>
+        ${c.todo.map((_,i) => taskHtml(c,i)).join('')}</div>`; }).join('')}`;
+  bindTasks('#v-ulohy');
+}
 
-// Nápoveda na pridanie na plochu (iPhone/iPad v Safari, mimo už nainštalovanej appky)
+/* ---------- RIZIKÁ ---------- */
+function renderRizika(){
+  const dmOf = a => sum(calls.filter(c => c.scheme==='dm').flatMap(c => c.projects.filter(p => p.app===a)).map(p => p.amt));
+  const B = dmOf('BAMIPA'), R = dmOf('RUBBER'), A = dmOf('Alfa Pureo'), O = dmOf('OZ RKB');
+  const scen = [
+    ['Každá firma samostatne (najvyššia)', Math.max(B,R,A)],
+    ['BAMIPA + RUBBER ako jediný podnik', B+R],
+    ['BAMIPA + RUBBER + Alfa Pureo', B+R+A],
+    ['OZ RKB (samostatne)', O]
+  ];
+  const max = Math.max(...scen.map(s => s[1]), DM_LIMIT) * 1.05;
+  const x = DM_LIMIT / max * 100;
+  $('#v-rizika').innerHTML = `
+    <div class="card meter">
+      <div class="lbl">De minimis · nová plánovaná pomoc vs. limit</div>
+      <p style="font-size:13px;color:var(--muted);margin-top:6px">Limit 300 000 € na jediný podnik za 3 roky. Grafy nezahŕňajú pomoc prijatú v posledných troch rokoch, tú treba doplniť.</p>
+      ${scen.map(([l,v]) => { const over = v > DM_LIMIT, at = v === DM_LIMIT, col = over ? 'var(--red)' : at ? 'var(--amber)' : 'var(--teal)'; return `<div class="scn">
+        <div class="h"><span>${l}</span><b class="num" style="color:${col}">${eur(v)}${over?` · +${eur(v-DM_LIMIT)}`:at?' · na hranici':''}</b></div>
+        <div class="track"><i style="width:${v/max*100}%;background:${col}"></i><span class="limline" style="--x:${x}%"></span></div></div>`; }).join('')}
+      <div class="lim" style="--x:${x}%;margin-top:4px;height:16px"></div>
+    </div>
+    <h2 class="sec">Čo musíme preveriť</h2>
+    <div class="card risk"><h4><span class="badge red">1</span>Prepojenosť firiem</h4>
+      <p>Či BAMIPA, RUBBER a Alfa Pureo tvoria jediný podnik, rozhoduje o limite de minimis aj o veľkosti podniku. Pri strednom podniku klesá intenzita FVE zo 65 % na 55 % a vlastné zdroje stúpajú z 269 231 € na 409 091 €. <a href="https://eur-lex.europa.eu/eli/reg/2023/2831/oj?locale=sk" target="_blank" rel="noopener">Nariadenie EÚ 2023/2831 ↗</a></p></div>
+    <div class="card risk"><h4><span class="badge amb">2</span>STEP produktívne investície</h4>
+      <p>Výzva je len v harmonograme MH SR (25 mil. €), nie je vyhlásená a nemá overený kód, termín ani minimálnu dotáciu. Preto jej 1,6 mil. € nie je v hlavnom cieli.</p></div>
+    <div class="card risk"><h4><span class="badge amb">3</span>Stroje cez STEP</h4>
+      <p>Pravidlá STEP vylučujú bežnú sériovú výrobu komerčne dostupných riešení. Pri vstrekolisoch a mixéri treba preukázať väzbu na kritickú technológiu.</p></div>
+    <div class="card risk"><h4><span class="badge amb">4</span>Výskum STEP – kapacita</h4>
+      <p>Oprávnené sú mzdy + 30 % paušál. 800 000 € dotácie si vyžaduje rádovo ~1 mil. € miezd výskumníkov na projekt (podľa intenzity). Treba platné SK CRIS pre každého žiadateľa. Alfa Pureo zatiaľ nemá tému.</p></div>
+    <p class="foot">Metodika: interné ciele podľa zadania. „Vyhlásená“ znamená nájdený zodpovedajúci názov/kód výzvy, nie potvrdenie oprávnenosti. Všetky sumy sú orientačné ciele NFP, nie garantované dotácie. Termíny sa prepočítavajú podľa dnešného dátumu. Stav podania a úlohy sa ukladajú len v tomto zariadení. Záväzné prílohy a zmeny výziev overiť v ITMS21+ pred podaním. Register nie je živo napojený na ITMS.</p>`;
+}
+
+/* ---------- navigácia ---------- */
+function show(v){
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  window.scrollTo(0, 0);
+}
+function openCall(id){ fApp = ''; fType = ''; openSet.add(id); renderVyzvy(); show('vyzvy');
+  setTimeout(() => { const el = document.getElementById('call-' + id); if (el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 80); }, 30); }
+function filterApp(a){ fApp = a; fType = ''; renderVyzvy(); show('vyzvy'); }
+function renderAll(){
+  $('#day').innerHTML = 'dnes<br>' + WD[today.getDay()] + ' ' + today.getDate() + '. ' + MON[today.getMonth()];
+  renderPrehlad(); renderVyzvy(); renderUlohy(); renderRizika();
+  const t = openTasks(); $('#taskDot').hidden = !t; $('#taskDot').textContent = t;
+}
+$$('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
+renderAll();
+show(['prehlad','vyzvy','ulohy','rizika'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'prehlad');
+
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
 if (isIOS && !standalone && !store('installHintClosed')) $('#install').hidden = false;
 $('#instClose').onclick = () => { $('#install').hidden = true; store('installHintClosed', '1'); };
-
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 </script>
 </body>
