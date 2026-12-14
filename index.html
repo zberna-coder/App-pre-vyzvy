@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dotačný register 2026/2027</title>
+<meta name="theme-color" content="#122a42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dotácie">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{
+  --navy:#122a42;--ink:#1c2b3a;--muted:#5d6b7a;--line:#e1e7ee;--bg:#f2f5f8;--card:#fff;
+  --teal:#1f8f7e;--teal-bg:#e3f2ef;--amber:#b7791f;--amber-bg:#fdf6e7;--red:#c0392b;--red-bg:#fdecea;
+  --grey-bg:#eef1f4;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 32px)}
+h1,h2,h3,h4{margin:0}
+.hero{background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:#7fd3c4;font-weight:600;text-transform:uppercase}
+.hero h1{font-size:26px;margin:6px 0 4px}
+.hero p{margin:0;color:#c7d3df;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi.hl{background:var(--teal-bg);border-color:#bfe3dc}
+.kpi .l{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase}
+.kpi strong{display:block;font-size:22px;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12px;color:var(--muted)}
+section{margin-top:22px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.sh h2{font-size:19px}
+.sh span{font-size:12px;color:var(--muted)}
+.app{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.app.on{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+.app b{font-size:14px}
+.app strong{display:block;font-size:20px;margin:3px 0;font-variant-numeric:tabular-nums}
+.app .s{font-size:12px;color:var(--muted)}
+.bar{height:5px;background:var(--grey-bg);border-radius:3px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal)}
+.urgent{background:var(--red-bg);border:1px solid #f3c4be;border-radius:14px;padding:12px 14px;margin-top:10px}
+.urgent b{color:var(--red)}
+.urgent ul{margin:6px 0 0;padding-left:18px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.controls label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+button.b,select{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;color:var(--ink)}
+.summary{font-size:12.5px;color:var(--muted);margin:4px 0 10px}
+.call{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.call.past{opacity:.75}
+.head{display:grid;grid-template-columns:54px 1fr auto;gap:12px;padding:12px 14px;cursor:pointer;align-items:start}
+.date{background:var(--grey-bg);border-radius:10px;text-align:center;padding:6px 0;line-height:1.1}
+.date .d{font-size:20px;font-weight:700}
+.date .m{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.date.red{background:var(--red-bg)}.date.red .d{color:var(--red)}
+.date.amb{background:var(--amber-bg)}.date.amb .d{color:var(--amber)}
+.org{font-size:11.5px;color:var(--muted)}
+.head h3{font-size:16px;margin:2px 0}
+.who{font-size:12.5px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--grey-bg);color:var(--muted);font-weight:600}
+.tag.t{background:var(--teal-bg);color:var(--teal)}
+.tag.a{background:var(--amber-bg);color:var(--amber)}
+.tag.r{background:var(--red-bg);color:var(--red)}
+.amt{text-align:right}
+.amt strong{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt div{font-size:11.5px;color:var(--muted)}
+.chev{transition:transform .2s;display:inline-block;margin-top:4px}
+.call.open .chev{transform:rotate(180deg)}
+.body{display:none;padding:0 14px 14px;border-top:1px solid var(--line)}
+.call.open .body{display:block}
+.k{font-size:10.5px;letter-spacing:.08em;color:var(--muted);font-weight:600;text-transform:uppercase;margin-top:12px}
+.body p{margin:4px 0}
+code{font:12.5px ui-monospace,Menlo,monospace;background:var(--grey-bg);padding:2px 6px;border-radius:6px;display:inline-block;margin-top:4px}
+.proj{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+.proj .top{display:flex;justify-content:space-between;gap:8px}
+.proj p.n{font-size:12.5px;color:var(--muted)}
+.st{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.st button{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 10px;color:var(--muted)}
+.st button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:0}
+dt,dd{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+dt{color:var(--muted);padding-right:12px}
+dd{margin:0;font-weight:500}
+.todo{background:var(--teal-bg);border-radius:10px;padding:10px 12px;margin-top:12px}
+.todo h4{font-size:14px}
+.todo ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.note{background:var(--amber-bg);border-left:3px solid var(--amber);border-radius:6px;padding:8px 10px;font-size:12.5px;margin-top:10px;color:#6b5a35}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.links a{font-size:12.5px;color:var(--teal);background:var(--teal-bg);border-radius:8px;padding:6px 10px;text-decoration:none}
+details.warn{background:var(--amber-bg);border:1px solid #f0dcae;border-radius:14px;padding:12px 14px;margin-top:16px}
+details.warn summary{font-weight:700;cursor:pointer}
+details.warn p{font-size:13.5px;margin:10px 0 0}
+details.warn a{color:var(--amber)}
+.foot{font-size:12px;color:var(--muted);margin-top:16px}
+.install{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);background:var(--navy);color:#fff;border-radius:14px;padding:12px 40px 12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9}
+.install:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--navy)}
+.install button{position:absolute;right:6px;top:6px;background:none;border:0;color:#c7d3df;font-size:20px;padding:4px 8px}
+.share{display:inline-block;border:1.5px solid #fff;border-radius:3px;width:12px;height:12px;vertical-align:-1px;position:relative;margin:0 2px}
+@media (min-width:700px){.grid4{grid-template-columns:repeat(4,1fr)}}
+@media print{.controls,.install,.st{display:none!important}.call .body{display:block!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="eyebrow">Interný register · Program Slovensko</div>
+    <h1>Dotačné portfólio 2026/2027</h1>
+    <p>BAMIPA · RUBBER · Alfa Pureo · OZ RKB &nbsp;|&nbsp; Údaje k&nbsp;7.&nbsp;12.&nbsp;2026 · <span id="today"></span></p>
+  </header>
+
+  <div class="grid grid4" id="kpis"></div>
+  <div id="urgent"></div>
+
+  <section>
+    <div class="sh"><h2>Prehľad podľa žiadateľa</h2><span>Ťuknutím vyfiltruješ</span></div>
+    <div class="grid" id="apps"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Výzvy podľa termínu</h2><span>Ťukni na výzvu</span></div>
+    <div class="controls">
+      <button class="b" id="all">Všetky výzvy</button>
+      <label>Schéma <select id="fScheme"><option value="">Všetky</option><option value="dm">De minimis</option><option value="mimo">Mimo de minimis</option></select></label>
+      <label>Stav <select id="fState"><option value="">Všetky</option><option value="id">Vyhlásené</option><option value="plan">Plánované / overiť</option></select></label>
+      <button class="b" id="exp">Rozbaliť</button>
+      <button class="b" id="col">Zbaliť</button>
+      <button class="b" id="prt">Tlačiť</button>
+    </div>
+    <p class="summary" id="summary"></p>
+    <div id="calls"></div>
+  </section>
+
+  <details class="warn">
+    <summary>! Štyri veci, ktoré musíme preveriť</summary>
+    <p><b>1. Produktívne investície STEP:</b> výzva je len v harmonograme MH SR (25 mil. €), nie je vyhlásená a nemá overený kód. Preto jej 1 600 000 € nie je v hlavnom cieli, ale vedieme ju zvlášť ako plán. Overiť uzávierku, minimálnu dotáciu, schému a oprávnenosť technológií.</p>
+    <p><b>2. De minimis:</b> limit je 300 000 € na jediný podnik za tri roky (<a href="https://eur-lex.europa.eu/eli/reg/2023/2831/oj?locale=sk" target="_blank" rel="noopener">Nariadenie EÚ 2023/2831 ↗</a>). Ak BAMIPA a RUBBER tvoria jediný podnik, plánovaných 365 000 € prekročí limit o 65 000 €. Ak k nim patrí aj Alfa Pureo, je to 630 000 €, teda o 330 000 € nad limit, aj bez predchádzajúcej pomoci. Prepojenosť ovplyvňuje aj veľkosť podniku a intenzitu pomoci (napr. FVE 65 % vs. 55 %).</p>
+    <p><b>3. Výskum STEP:</b> platné osvedčenia SK CRIS, oprávnenosť tém podľa STEP a reálne mzdové rozpočty. Oprávnené sú mzdy + 30 % paušál, takže 800 000 € dotácie si vyžaduje rádovo okolo 1 mil. € miezd výskumníkov na projekt (závisí od intenzity). Alfa Pureo ešte nemá tému.</p>
+    <p><b>4. Stroje cez STEP:</b> pravidlá STEP vylučujú bežnú sériovú výrobu komerčne dostupných riešení. Pri vstrekolisoch a mixéri treba preukázať väzbu na kritickú technológiu.</p>
+  </details>
+
+  <p class="foot">Metodika: interné ciele podľa zadania. „Vyhlásená“ znamená nájdený zodpovedajúci názov/kód výzvy, nie potvrdenie oprávnenosti. Všetky sumy sú orientačné ciele NFP, nie garantované dotácie. Termíny a odpočet sa prepočítavajú podľa dnešného dátumu. Stav podania (rozpracované/podané) sa ukladá len v tomto zariadení. Záväzné prílohy a zmeny výziev treba overiť v ITMS21+ pred podaním. Register nie je živo napojený na ITMS.</p>
+</main>
+
+<div class="install" id="install" hidden>
+  <button id="instClose" aria-label="Zavrieť">×</button>
+  <b>Pridaj si register na plochu:</b> ťukni dole na <span class="share"></span> <b>Zdieľať</b> a potom <b>Pridať na plochu</b>.
+</div>
+
+<script>
+const DATA_DATE = '2026-12-07';
+const calls = [
+  {id:'fve', org:'MIRRI', title:'Fotovoltika', name:'Podpora zariadení na výrobu elektriny zo slnečnej energie v transformujúcich sa regiónoch', code:'PSK-MIRRI-027-2026-DV-FST', scheme:'mimo', state:'id',
+   rounds:[['2026-12-13','1. hodnotiace kolo'],['2027-01-13','2. kolo, ak výzva pokračuje']],
+   projects:[{app:'BAMIPA',amt:500000,desc:'Fotovoltická elektráreň; prípadne batériové úložisko.',note:'Model iba FVE pri 65 %: oprávnené výdavky 769 231 €, vlastné zdroje 269 231 €. Pri strednom podniku (55 %): 909 091 € / 409 091 €.'}],
+   cond:[['Vyhlásenie','13.11.2026'],['Alokácia','13 753 330 €'],['Intenzita FVE','65 % malý / 55 % stredný / 45 % veľký podnik*'],['Batérie','50 % pre malý podnik*'],['Výkon FVE','0,2 – 5 MW']],
+   todo:['Overiť veľkosť podniku vrátane prepojených podnikov a presnú intenzitu.','Pripraviť technický návrh, rozpočet FVE a BESS oddelene a stanovisko distribučnej spoločnosti.','Skontrolovať oprávnené miesto realizácie a podmienky pred podaním.'],
+   note:'* Finančné parametre z predchádzajúceho prehľadu; potvrdiť v záväznej dokumentácii. Model nezohľadňuje neoprávnené výdavky ani DPH.',
+   links:[['ITMS21+ · dokumentácia','https://portal.itms21.sk/vyhlasena-vyzva/?id=3841'],['Eurofondy · informačný seminár','https://eurofondy.gov.sk/pozvanka-na-on-line-informacny-seminar-podpora-zariadeni-na-vyrobu-elektriny-zo-slnecnej-energie-v-transformujucich-sa-regionoch/'],['Odborný prehľad · termín a parametre','https://www.bltconsulting.sk/vyzvy/psk-mirri-027-fotovoltika-transformujuce-sa-regiony/']]},
+
+  {id:'dual', org:'MIRRI', title:'Duálne vzdelávanie', name:'Podpora spolupráce medzi MSP a strednými odbornými školami za účelom zlepšenia vzdelávania, odbornej prípravy a zručností', code:'PSK-MIRRI-026-2026-DV-FST', scheme:'dm', state:'id',
+   rounds:[['2026-12-13','1. hodnotiace kolo'],['2027-01-13','2. kolo, ak výzva pokračuje']],
+   projects:[{app:'RUBBER',amt:165000,desc:'Technológie na praktické alebo duálne vzdelávanie.',note:'Model pri 80 %: oprávnené výdavky 206 250 €, vlastné zdroje 41 250 €.'},
+             {app:'Alfa Pureo',amt:265000,desc:'Technológie na praktické alebo duálne vzdelávanie.',note:'Model pri 80 %: oprávnené výdavky 331 250 €, vlastné zdroje 66 250 €.'}],
+   cond:[['Vyhlásenie','13.11.2026'],['Rozpätie NFP','100 000 – 300 000 €'],['Intenzita','80 % (vlastné zdroje 20 %)'],['Žiadatelia','MSP v oprávnených okresoch FST'],['Účel','Technológie využívané pri praktickej výučbe']],
+   todo:['Preukázať spoluprácu so SOŠ, určiť technológie a ich využitie vo výučbe.','Overiť zostatok de minimis na úrovni jediného podniku.','Overiť miesto realizácie a požadované účtovné závierky.'],
+   note:'Sumy 165 000 € a 265 000 € sú interne uvádzané zostatky de minimis, nie overený disponibilný limit.',
+   links:[['ITMS21+ · dokumentácia','https://portal.itms21.sk/vyhlasena-vyzva/?id=3844'],['Eurofondy · informačný seminár','https://eurofondy.gov.sk/pozvanka-na-on-line-informacny-seminar-podpora-spoluprace-medzi-msp-a-strednymi-odbornymi-skolami-za-ucelom-zlepsenia-vzdelavania-odbornej-pripravy-a-zrucnosti/'],['Odborný prehľad · 80 % a termíny','https://www.eurofondy.sk/vyzva/spolupraca_msp_a_sos/']]},
+
+  {id:'cowork', org:'MIRRI', title:'Coworking', name:'Podpora coworkingových centier a podnikateľských inkubátorov', code:'PSK-MIRRI-024-2026-DV-FST', scheme:'dm', state:'id',
+   rounds:[['2026-12-31','Uzávierka']],
+   projects:[{app:'OZ RKB',amt:300000,desc:'Vybudovanie coworkingového centra.',note:'Model pri 92 %: oprávnené výdavky 326 087 €, vlastné zdroje 26 087 €. Andrej – pravdepodobne zakreslenie a dispozičné riešenie.'}],
+   cond:[['Vyhlásenie','13.11.2026'],['Rozpätie NFP','100 000 – 300 000 €*'],['Intenzita','92 % (vlastné zdroje 8 %)*'],['Alokácia','3 727 400 €*'],['Žiadateľ','OZ patrí medzi potenciálne oprávnené kategórie']],
+   todo:['Andrej: potvrdiť zodpovednosť za zakreslenie a dispozičný návrh.','Overiť právny vzťah k priestorom a oprávnené miesto realizácie.','Overiť disponibilný limit de minimis a pripraviť rozpočet.'],
+   note:'* Parametre podľa predchádzajúceho prehľadu a odborného zdroja; záväzné prílohy treba skontrolovať. Oprávnená kategória neznamená automatickú oprávnenosť OZ RKB.',
+   links:[['Mapa partnerstva · oficiálna výzva','https://mapapartnerstva.gov.sk/?vyzvy=podpora-coworkingovych-centier-a-podnikatelskych-inkubatorov'],['ITMS21+ · dokumentácia','https://portal.itms21.sk/vyhlasena-vyzva/?id=3842'],['Odborný prehľad · finančné parametre','https://cns-e.eu/vyzva-podpora-coworkingovych-centier-a-podnikatelskych-inkubatorov-mirri-024-2026/']]},
+
+  {id:'digi', org:'MIRRI', title:'Digitalizácia', name:'Výzva na podporu a rozvoj inovačného a regionálneho potenciálu v oblasti digitalizácie v Slovenskej republike', code:'PSK-MIRRI-641-2026-DV-EFRR', scheme:'dm', state:'id',
+   rounds:[['2027-01-08','1. hodnotiace kolo'],['2027-02-08','Ďalšie kolo, ak výzva pokračuje']],
+   projects:[{app:'BAMIPA',amt:200000,desc:'Digitálne inovácie – presný projektový zámer ešte určiť.',note:'Možnosti: prediktívna údržba, digitálna kontrola kvality, automatizovaný zber laboratórnych dát alebo AI pri vývoji receptúr.'}],
+   cond:[['Vyhlásenie','12.11.2026'],['Max. NFP','300 000 € na subjekt*'],['Intenzita','100 % v režime de minimis*'],['Alokácia','13 795 809 €*'],['Zameranie','Digitálna transformácia v doméne SK RIS3 2021+']],
+   todo:['Vybrať konkrétny inovačný projekt s praktickým výsledkom.','Overiť požiadavky na odborného garanta a oprávnené výdavky.','Skontrolovať de minimis na úrovni jediného podniku.'],
+   note:'* Finančné údaje a hodnotiace kolá podľa odborných zdrojov. Samotný nákup bežného IT nemusí vyhovovať. Cieľ BAMIPA je 200 000 €, nie maximálnych 300 000 €.',
+   links:[['Mapa partnerstva · oficiálna výzva','https://mapapartnerstva.gov.sk/?vyzvy=vyzva-na-podporu-a-rozvoj-inovacneho-a-regionalneho-potencialu-v-oblasti-digitalizacie-v-slovenskej-republike'],['ITMS21+ · dokumentácia','https://portal.itms21.sk/vyhlasena-vyzva/?id=3840'],['Odborný prehľad · podmienky','https://cns-e.eu/vyzva-digitalne-inovacie-mirri-641-2026/']]},
+
+  {id:'stepinv', org:'MH SR', title:'Automatizácia a digitalizácia · STEP', name:'Podpora produktívnych investícií v podnikoch v rámci platformy STEP', code:'Program Slovensko · 1P3 STEP · RSO1.6 · kód výzvy zatiaľ neoverený', scheme:'mimo', state:'plan', min:true,
+   rounds:[['2027-01-08','Interný termín – nepotvrdený']],
+   projects:[{app:'RUBBER',amt:800000,desc:'Mixér a vybavenie laboratória.',note:'Interný cieľ: minimálne 800 000 €. Špecifikovať kapacitu mixéra, laboratórne zariadenia a cenové ponuky.'},
+             {app:'BAMIPA',amt:800000,desc:'Tri vstrekolisovacie stroje.',note:'Interný cieľ: minimálne 800 000 €. Špecifikovať stroje, automatizáciu a cenové ponuky.'}],
+   cond:[['Termín','08.01.2027 – podľa interného zadania'],['Minimálna dotácia','800 000 € – nepotvrdené'],['Schéma','Mimo de minimis – podľa interného zadania'],['Alokácia','25 000 000 € podľa harmonogramu'],['Plánované vyhlásenie / ukončenie','4Q 2026 / 1Q 2027'],['Zameranie','Obstaranie dlhodobého hmotného majetku s výsledkom v podobe inovovaných produktov alebo procesov'],['Spolufinancovanie','Neurčené']],
+   todo:['Overiť zverejnenie výzvy STEP na produktívne investície, presný kód a oficiálny termín.','Overiť, či ide o 800 000 € dotácie alebo hodnoty investície.','Overiť oprávnenosť strojov, laboratória, schému a intenzitu pomoci – STEP vylučuje bežnú sériovú výrobu.'],
+   note:'Výzva zatiaľ nie je vyhlásená, preto jej 1 600 000 € nie je v hlavnom cieli a vedieme ju ako plán. Nezamieňať s výzvou STEP na výskum, kde je 800 000 € maximum, nie minimum.',
+   links:[['Eurofondy · oficiálny zoznam výziev','https://eurofondy.gov.sk/vyzvy/vyzvy-programu-slovensko'],['Harmonogram Programu Slovensko · PDF','https://eurofondy.gov.sk/wp-content/uploads/2026/11/Program_Slovensko_harmonogram_planovanych_vyziev_2026_verzia_4_1.pdf']]},
+
+  {id:'vav', org:'MH SR', title:'Veda a výskum · STEP', name:'Podpora priemyselného výskumu a experimentálneho vývoja v rámci platformy STEP', code:'PSK-MH-013-2026-DV-EFRR', scheme:'mimo', state:'id',
+   rounds:[['2027-01-08','Interný termín'],['2027-01-15','Oficiálna uzávierka']],
+   projects:[{app:'RUBBER',amt:800000,desc:'Výskum a vývoj nehorľavej gumy.',note:'Preukázať technologickú novosť, kritickú technológiu STEP a reálne využitie.'},
+             {app:'BAMIPA',amt:800000,desc:'Výskum retardérov horenia z digestátu.',note:'Možný smer: čisté technológie, zhodnocovanie odpadovej suroviny a efektívne využívanie zdrojov.'},
+             {app:'Alfa Pureo',amt:800000,desc:'Téma výskumu zatiaľ neurčená.',note:'Priorita: definovať výskumný zámer, technologickú novosť a prepojenie na STEP – alebo zvážiť vynechanie.'}],
+   cond:[['Alokácia','15 000 000 €'],['NFP na projekt','Viac ako 100 000 €, najviac 800 000 €'],['Výdavky','Mzdy + 30 % paušál z miezd'],['SK CRIS','Platné osvedčenie VaV – overiť pre každého žiadateľa']],
+   todo:['Preveriť platnosť osvedčení o spôsobilosti vykonávať výskum a vývoj (SK CRIS).','Dokončiť tému Alfa Pureo a preukázať súlad všetkých troch projektov so STEP.','Pripraviť výskumné tímy, mzdové rozpočty a intenzitu pomoci podľa typu výskumu a podniku.'],
+   note:'MH SR uvádza uzávierku 15.01.2027; 08.01.2027 je interný termín. 800 000 € na projekt je horná hranica NFP, nie garantovaná dotácia. Skontrolovať prílohy k SK CRIS.',
+   links:[['MH SR · oficiálna výzva a dokumentácia','https://www.mhsr.sk/eu-a-fondy/eurofondy/programove-obdobie-2021-2027/vyzvy/vyhlasene-vyzvy/vyzva-step-psk-13-vyskum-vyvoj'],['MH SR · tlačová správa','https://www.mhsr.sk/press/mh-sr-vyhlasuje-novu-vyzvu-za-15-milionov-eur-na-podporu-inovacii-slovenske-podniky-mozu-ziskat-az-800-tisic-eur-na-projekt']]}
+];
+const APPS = ['BAMIPA','RUBBER','Alfa Pureo','OZ RKB'];
+const MON = ['JAN','FEB','MAR','APR','MÁJ','JÚN','JÚL','AUG','SEP','OKT','NOV','DEC'];
+const STATUSES = ['Nezačaté','Rozpracované','Podané','Nepodáme'];
+
+const $ = s => document.querySelector(s);
+const eur = n => n.toLocaleString('sk-SK').replace(/ /g,' ') + ' €';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today = new Date(); today.setHours(0,0,0,0);
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const days = s => Math.round((parse(s) - today) / 864e5);
+const fmt = s => { const d = parse(s); return d.getDate() + '. ' + (d.getMonth()+1) + '. ' + d.getFullYear(); };
+
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
+
+let fApp = '', openSet = new Set();
+
+function nextRound(c){
+  const up = c.rounds.find(r => days(r[0]) >= 0);
+  const past = c.rounds.filter(r => days(r[0]) < 0);
+  return {up, lastPast: past[past.length-1]};
+}
+function countdown(n){
+  if (n === 0) return 'dnes';
+  if (n === 1) return 'zajtra';
+  if (n < 5) return 'o ' + n + ' dni';
+  return 'o ' + n + ' dní';
+}
+const sum = arr => arr.reduce((a,b) => a+b, 0);
+
+function renderTop(){
+  $('#today').textContent = 'dnes\u00a0' + today.getDate() + '.\u00a0' + (today.getMonth()+1) + '.\u00a0' + today.getFullYear();
+  const confirmed = calls.filter(c => c.state === 'id');
+  const plan = calls.filter(c => c.state === 'plan');
+  const tot = c => sum(c.projects.map(p => p.amt));
+  const main = sum(confirmed.map(tot)), pipe = sum(plan.map(tot));
+  const dm = sum(calls.filter(c => c.scheme==='dm').map(tot));
+  const mimo = sum(confirmed.filter(c => c.scheme==='mimo').map(tot));
+  const nProj = sum(calls.map(c => c.projects.length));
+  $('#kpis').innerHTML = `
+    <div class="kpi hl"><div class="l">Cieľ – vyhlásené výzvy</div><strong>${eur(main)}</strong><div class="s">+ ${eur(pipe)} plán STEP · nie schválené</div></div>
+    <div class="kpi"><div class="l">Výzvy / projekty</div><strong>${calls.length} / ${nProj}</strong><div class="s">${confirmed.length} vyhlásených · ${plan.length} plánovaná</div></div>
+    <div class="kpi"><div class="l">De minimis</div><strong>${eur(dm)}</strong><div class="s">${sum(calls.filter(c=>c.scheme==='dm').map(c=>c.projects.length))} projekty · limity overiť</div></div>
+    <div class="kpi"><div class="l">Mimo de minimis</div><strong>${eur(mimo)}</strong><div class="s">bez ${eur(pipe)} plánovaných v STEP</div></div>`;
+
+  // urgent: upcoming deadlines within 21 days
+  const urg = calls.map(c => ({c, r: nextRound(c)})).filter(x => x.r.up && days(x.r.up[0]) <= 21)
+    .sort((a,b) => days(a.r.up[0]) - days(b.r.up[0]));
+  $('#urgent').innerHTML = urg.length ? `<div class="urgent"><b>Najbližšie termíny</b><ul>${urg.map(x =>
+    `<li><b>${countdown(days(x.r.up[0]))}</b> (${fmt(x.r.up[0])}) – ${esc(x.c.title)}, ${esc(x.r.up[1])}</li>`).join('')}</ul></div>` : '';
+
+  const maxA = Math.max(...APPS.map(a => sum(calls.flatMap(c => c.projects).filter(p => p.app===a).map(p => p.amt))));
+  $('#apps').innerHTML = APPS.map(a => {
+    const ps = calls.flatMap(c => c.projects.map(p => ({...p, c}))).filter(p => p.app === a);
+    const t = sum(ps.map(p => p.amt));
+    const d = sum(ps.filter(p => p.c.scheme==='dm').map(p => p.amt));
+    const pl = sum(ps.filter(p => p.c.state==='plan').map(p => p.amt));
+    return `<button class="app ${fApp===a?'on':''}" data-app="${esc(a)}"><b>${esc(a)}</b><strong>${eur(t)}</strong>
+      <div class="s">${ps.length} ${ps.length===1?'projekt':'projekty'} · de minimis ${eur(d)}${pl?` · z toho plán ${eur(pl)}`:''}</div>
+      <div class="bar"><i style="width:${Math.round(t/maxA*100)}%"></i></div></button>`;
+  }).join('');
+  document.querySelectorAll('.app').forEach(b => b.onclick = () => { fApp = fApp === b.dataset.app ? '' : b.dataset.app; render(); });
+}
+
+function renderCalls(){
+  const fs = $('#fScheme').value, fst = $('#fState').value;
+  let list = calls.filter(c => (!fs || c.scheme===fs) && (!fst || c.state===fst) && (!fApp || c.projects.some(p => p.app===fApp)));
+  list = list.map(c => ({c, r: nextRound(c)})).sort((a,b) => {
+    if (!a.r.up && !b.r.up) return 0; if (!a.r.up) return 1; if (!b.r.up) return -1;
+    return days(a.r.up[0]) - days(b.r.up[0]);
+  });
+  const nP = sum(list.map(x => x.c.projects.filter(p => !fApp || p.app===fApp).length));
+  const amt = sum(list.map(x => sum(x.c.projects.filter(p => !fApp || p.app===fApp).map(p => p.amt))));
+  $('#summary').textContent = `${fApp || 'Všetci žiadatelia'} · ${list.length} z ${calls.length} výziev · ${nP} projektov · ${eur(amt)}`;
+
+  $('#calls').innerHTML = list.map(({c, r}) => {
+    const projs = c.projects.filter(p => !fApp || p.app===fApp);
+    const amt = sum(projs.map(p => p.amt));
+    const show = r.up || r.lastPast;
+    const dd = parse(show[0]), n = days(show[0]);
+    const cls = !r.up ? '' : n <= 7 ? 'red' : n <= 21 ? 'amb' : '';
+    const pastTag = r.lastPast ? `<span class="tag r">${esc(r.lastPast[1])} ${fmt(r.lastPast[0])} uplynulo</span>` : '';
+    const nextLbl = r.up ? `${esc(c.org)} · ${esc(r.up[1])} · ${countdown(n)}` : `${esc(c.org)} · všetky termíny uplynuli`;
+    return `<div class="call ${openSet.has(c.id)?'open':''} ${!r.up?'past':''}" data-id="${c.id}">
+      <div class="head">
+        <div class="date ${cls}"><div class="d">${String(dd.getDate()).padStart(2,'0')}</div><div class="m">${MON[dd.getMonth()]}</div></div>
+        <div><div class="org">${nextLbl}</div><h3>${esc(c.title)}</h3><div class="who">${projs.map(p=>esc(p.app)).join(' · ')}</div>
+          <div class="tags">${c.state==='id'?'<span class="tag t">Vyhlásená</span>':'<span class="tag a">STEP · plánovaná výzva</span>'}
+          <span class="tag">${c.scheme==='dm'?'De minimis':'Mimo de minimis'}${c.state==='plan'?' *':''}</span>${pastTag}</div></div>
+        <div class="amt"><strong>${c.min?'min. ':''}${eur(amt)}</strong><div>${projs.length} ${projs.length===1?'projekt':'projekty'}</div><span class="chev">⌄</span></div>
+      </div>
+      <div class="body">
+        <div class="k">Názov a kód výzvy</div><p>${esc(c.name)}</p><code>${esc(c.code)}</code>
+        <div class="k">Termíny</div><dl>${c.rounds.map(x => `<dt>${esc(x[1])}</dt><dd>${fmt(x[0])} ${days(x[0])<0?'– uplynulo':'– '+countdown(days(x[0]))}</dd>`).join('')}</dl>
+        <div class="k">Naše projekty</div>
+        ${projs.map(p => { const key = 'st:'+c.id+':'+p.app; const cur = store(key) || STATUSES[0];
+          return `<div class="proj"><div class="top"><b>${esc(p.app)}</b><b>${c.min?'min. ':''}${eur(p.amt)}</b></div>
+          <p>${esc(p.desc)}</p><p class="n">${esc(p.note)}</p>
+          <div class="st" data-key="${esc(key)}">${STATUSES.map(s => `<button class="${s===cur?'on':''}">${s}</button>`).join('')}</div></div>`; }).join('')}
+        <div class="k">Podmienky</div><dl>${c.cond.map(x => `<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>
+        <div class="todo"><h4>Čo treba vyriešiť</h4><ul>${c.todo.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+        <div class="note">${esc(c.note)}</div>
+        <div class="k">Dokumentácia a zdroje</div>
+        <div class="links">${c.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</div>
+      </div></div>`;
+  }).join('');
+
+  document.querySelectorAll('.call .head').forEach(h => h.onclick = () => {
+    const id = h.parentNode.dataset.id; openSet.has(id) ? openSet.delete(id) : openSet.add(id); h.parentNode.classList.toggle('open');
+  });
+  document.querySelectorAll('.st').forEach(g => g.querySelectorAll('button').forEach(b => b.onclick = e => {
+    e.stopPropagation(); store(g.dataset.key, b.textContent);
+    g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  }));
+}
+
+function render(){ renderTop(); renderCalls(); }
+$('#fScheme').onchange = renderCalls; $('#fState').onchange = renderCalls;
+$('#all').onclick = () => { fApp=''; $('#fScheme').value=''; $('#fState').value=''; render(); };
+$('#exp').onclick = () => { calls.forEach(c => openSet.add(c.id)); renderCalls(); };
+$('#col').onclick = () => { openSet.clear(); renderCalls(); };
+$('#prt').onclick = () => window.print();
+render();
+
+// Nápoveda na pridanie na plochu (iPhone/iPad v Safari, mimo už nainštalovanej appky)
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+if (isIOS && !standalone && !store('installHintClosed')) $('#install').hidden = false;
+$('#instClose').onclick = () => { $('#install').hidden = true; store('installHintClosed', '1'); };
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+</script>
+</body>
+</html>
